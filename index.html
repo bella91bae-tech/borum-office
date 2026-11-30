@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="보름 비서실" />
+  <title>보름 비서실 · 해인 님 전용</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable.css" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F5F6F8;
+      --card: #FFFFFF;
+      --text: #18181B;
+      --sub: #6B7280;
+      --muted: #9CA3AF;
+      --border: rgba(17, 24, 39, 0.06);
+      --shadow: 0 4px 20px rgba(17, 24, 39, 0.045);
+      --accent-yellow: #FFD44D;
+      --accent-pink: #FF8DA1;
+      --pill-dark: #18181B;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Pretendard Variable', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      max-width: 460px;
+      margin: 0 auto;
+      padding: 16px 16px 56px;
+    }
+
+    /* Top Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 2px 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #FFE066 0%, #FFB3C1 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      color: #2B2118;
+      box-shadow: 0 2px 8px rgba(255, 179, 193, 0.35);
+    }
+
+    .brand-name {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .date-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    /* Hero Card */
+    .hero {
+      background: linear-gradient(155deg, #FFFDF4 0%, #FFF7DC 45%, #FFFFFF 100%);
+      border: 1px solid rgba(255, 212, 77, 0.25);
+      border-radius: 28px;
+      padding: 22px 20px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .day-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFFFFF;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #2563EB;
+      margin-bottom: 14px;
+    }
+
+    .day-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #F59E0B;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+    }
+
+    .hero-title {
+      margin: 0 0 8px;
+      font-size: 27px;
+      line-height: 1.26;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #111827;
+    }
+
+    .hero-sub {
+      margin: 0 0 16px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--sub);
+      font-weight: 500;
+    }
+
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .hero-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(17, 24, 39, 0.06);
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #1F2937;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+      cursor: pointer;
+    }
+
+    .hero-illust-wrap {
+      width: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #FFF9EB;
+      border: 1px solid rgba(245, 158, 11, 0.12);
+    }
+
+    .hero-illust {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    /* Summary Cards */
+    .summary-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .summary-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .summary-card:active {
+      transform: scale(0.99);
+    }
+
+    .sum-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .sum-icon.blog { background: #F1F5F9; }
+    .sum-icon.alarm { background: #FEF2F2; }
+    .sum-icon.life { background: #ECFDF5; }
+
+    .sum-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .sum-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--sub);
+      margin-bottom: 2px;
+    }
+
+    .sum-num {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .sum-num span {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--sub);
+      margin-left: 2px;
+    }
+
+    .sum-meta {
+      margin-top: 3px;
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Filter Tabs */
+    .filter-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px;
+      display: flex;
+      gap: 4px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+      margin-bottom: 12px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .filter-bar::-webkit-scrollbar { display: none; }
+
+    .filter-btn {
+      flex: 1;
+      white-space: nowrap;
+      border: none;
+      background: transparent;
+      border-radius: 999px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--sub);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn.active {
+      background: var(--pill-dark);
+      color: #FFFFFF;
+    }
+
+    /* Search */
+    .search-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.025);
+      margin-bottom: 20px;
+    }
+
+    .search-icon {
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .search-input {
+      border: none;
+      outline: none;
+      width: 100%;
+      font-family: inherit;
+      font-size: 14.5px;
+      color: var(--text);
+      background: transparent;
+    }
+
+    .search-input::placeholder {
+      color: var(--muted);
+    }
+
+    /* Section */
+    .section {
+      margin-bottom: 22px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4px 10px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 500;
+      margin-left: 2px;
+    }
+
+    .section-badge {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--sub);
+    }
+
+    .list-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .item-row {
+      padding: 15px 16px;
+      border-bottom: 1px solid rgba(17, 24, 39, 0.05);
+      transition: background 0.12s ease;
+    }
+
+    .item-row:last-child {
+      border-bottom: none;
+    }
+
+    .item-main {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .check-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #D1D5DB;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: #FFFFFF;
+    }
+
+    .check-circle.checked {
+      background: #18181B;
+      border-color: #18181B;
+      color: #FFFFFF;
+    }
+
+    .item-emoji {
+      font-size: 20px;
+      flex-shrink: 0;
+      width: 26px;
+      text-align: center;
+    }
+
+    .item-content {
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .item-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+
+    .item-row.done .item-title {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .item-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .tag.blue { background: #EFF6FF; color: #2563EB; }
+    .tag.green { background: #ECFDF5; color: #059669; }
+    .tag.amber { background: #FFFBEB; color: #D97706; }
+    .tag.purple { background: #F5F3FF; color: #7C3AED; }
+    .tag.pink { background: #FFF1F2; color: #E11D48; }
+    .tag.gray { background: #F3F4F6; color: #4B5563; }
+
+    .meta-text {
+      color: var(--sub);
+      font-weight: 500;
+    }
+
+    .item-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #F9FAFB;
+      color: #6B7280;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .chevron {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 12px;
+      cursor: pointer;
+      transition: transform 0.18s ease;
+    }
+
+    .item-row.open .chevron {
+      transform: rotate(180deg);
+    }
+
+    .item-detail {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #F9FAFB;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #4B5563;
+    }
+
+    .item-row.open .item-detail {
+      display: block;
+    }
+
+    .empty-msg {
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">보</div>
+        <div class="brand-name">보름 비서실</div>
+      </div>
+      <div class="date-pill" id="today-pill">11월 30일 월요일</div>
+    </header>
+
+    <section class="hero">
+      <div class="day-tag">
+        <span class="day-dot"></span>
+        <span>MONDAY · 11 / 30</span>
+      </div>
+      <h1 class="hero-title">해인 님, 오늘도<br />제가 챙겨둘게요</h1>
+      <p class="hero-sub">블로그 11편, 다가오는 알림 6건, 체험단·운영 6건을 한 장에 모았어요.</p>
+
+      <div class="hero-chips">
+        <div class="hero-chip" onclick="jumpToSection('sec-alarm')">🎁 내일 09:30 임신축하박스</div>
+        <div class="hero-chip" onclick="jumpToSection('sec-life')">🧴 오늘 에센시엘 검수</div>
+      </div>
+
+      <div class="hero-illust-wrap">
+        <img class="hero-illust" src="borum_room.png" alt="보름 비서실 일러스트" />
+      </div>
+    </section>
+
+    <section class="summary-stack">
+      <div class="summary-card" onclick="setFilter('blog')">
+        <div class="sum-icon blog">📝</div>
+        <div class="sum-body">
+          <div class="sum-label">블로그 현황</div>
+          <div class="sum-num">11<span>편</span></div>
+          <div class="sum-meta">발행 완료 5 · 임시저장 6 (bella_0315)</div>
+        </div>
+      </div>
+
+      <div class="summary-card" onclick="setFilter('alarm')">
+        <div class="sum-icon alarm">⏰</div>
+        <div class="sum-body">
+          <div class="sum-label">다가오는 알림</div>
+          <div class="sum-num">6<span>건</span></div>
+          <div class="sum-meta">내일 09:30 임신축하박스 재조사</div>
+        </div>
+      </div>
+
+      <div class="summary-card" onclick="setFilter('life')">
+        <div class="sum-icon life">🛍️</div>
+        <div class="sum-body">
+          <div class="sum-label">체험단·운영 확인 대기</div>
+          <div class="sum-num">6<span>건</span></div>
+          <div class="sum-meta">에센시엘 마감 · 운동가짐 · 말콤</div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="filter-bar">
+      <button class="filter-btn active" data-filter="all" onclick="setFilter('all')">전체 23</button>
+      <button class="filter-btn" data-filter="blog" onclick="setFilter('blog')">블로그 11</button>
+      <button class="filter-btn" data-filter="alarm" onclick="setFilter('alarm')">일정·알림 6</button>
+      <button class="filter-btn" data-filter="life" onclick="setFilter('life')">체험단·운영 6</button>
+    </nav>
+
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input
+        type="text"
+        id="search-input"
+        class="search-input"
+        placeholder="글·일정·메모 검색"
+        oninput="renderAll()"
+      />
+    </div>
+
+    <section class="section" id="sec-blog">
+      <div class="section-head">
+        <div class="section-title">
+          <span>📝</span>
+          <span>블로그</span>
+          <span class="section-sub">bella_0315</span>
+        </div>
+        <div class="section-badge" id="badge-blog">11편</div>
+      </div>
+      <div class="list-card" id="list-blog"></div>
+    </section>
+
+    <section class="section" id="sec-alarm">
+      <div class="section-head">
+        <div class="section-title">
+          <span>⏰</span>
+          <span>일정·알림</span>
+        </div>
+        <div class="section-badge" id="badge-alarm">남은 알림 6건</div>
+      </div>
+      <div class="list-card" id="list-alarm"></div>
+    </section>
+
+    <section class="section" id="sec-life">
+      <div class="section-head">
+        <div class="section-title">
+          <span>🛍️</span>
+          <span>체험단·운영</span>
+        </div>
+        <div class="section-badge" id="badge-life">확인 대기 6건</div>
+      </div>
+      <div class="list-card" id="list-life"></div>
+    </section>
+
+    <div class="footer-note">보름이가 해인 님 일정을 기준으로 정리했어요 · 2026.11.30</div>
+  </div>
+
+  <script>
+    const BLOG_ITEMS = [
+      {
+        id: 'b1',
+        title: '신생아 RSV 항체주사 베이포투스 가격, 임산부 백신과 뭐가 다를까',
+        cat: '육아·아기용품',
+        catColor: 'blue',
+        date: '11/30',
+        status: '임시저장',
+        statusColor: 'amber',
+        url: 'https://blog.naver.com/bella_0315',
+        note: '요약표 이미지 3장 삽입 완료 · 태그 8개 · 발행 전 문단 여백만 가볍게 확인하면 됩니다.'
+      },
+      {
+        id: 'b2',
+        title: '난임치료휴가 유급 4일 확대, 11월 27일부터 달라진 점',
+        cat: '임신·주차별',
+        catColor: 'purple',
+        date: '11/30',
+        status: '임시저장',
+        statusColor: 'amber',
+        url: 'https://blog.naver.com/bella_0315',
+        note: '요약표 이미지 3장 삽입 완료 · 태그 7개 · 11월 27일 시행 개정 내용 정리.'
+      },
+      {
+        id: 'b3',
+        title: '프리랜서 출산급여 150만 원, 2027 육아수당과 차이 정리',
+        cat: '출산·산후조리',
+        catColor: 'pink',
+        date: '11/30',
+        status: '임시저장',
+        statusColor: 'amber',
+        url: 'https://blog.naver.com/bella_0315',
+        note: '요약표 이미지 3장 삽입 완료 · 태그 7개 · 고용보험 미적용자 대상.'
+      },
+      {
+        id: 'b4',
+        title: '에센시엘 PDRN 세라마이드 캡슐크림 후기',
+        cat: '체험단 · 뷰티',
+        catColor: 'green',
+        date: '11/29',
+        status: '발행 완료',
+        statusColor: 'green',
+        url: 'https://blog.naver.com/bella_0315/224496708611',
+        note: '링블 #286045 리뷰 링크 등록 완료 · 오늘(11/30) 마감 검수 유의.'
+      },
+      {
+        id: 'b5',
+        title: '아크메르 모이스처 크림 후기',
+        cat: '체험단 · 뷰티',
+        catColor: 'green',
+        date: '11/29',
+        status: '발행 완료',
+        statusColor: 'green',
+        url: 'https://blog.naver.com/bella_0315/224496712413',
+        note: '링블 #286123 리뷰 링크 등록 완료 · 6개월 이상 전체공개 유지 필요.'
+      },
+      {
+        id: 'b6',
+        title: '신생아 젖병 몇 개 살까? 모유 혼합수유별 브랜드 비교',
+        cat: '육아·아기용품',
+        catColor: 'blue',
+        date: '11/29',
+        status: '발행 완료',
+        statusColor: 'green',
+        url: 'https://blog.naver.com/bella_0315',
+        note: '모윰·헤겐·더블하트·닥터브라운·베베그로우 공식 제품컷 및 호환표 포함 발행.'
+      },
+      {
+        id: 'b7',
+        title: '2027 아동기본수당 7월생부터? 1월생 제외 논란 정리',
+        cat: '임신·주차별',
+        catColor: 'purple',
+        date: '11/29',
+        status: '발행 완료',
+        statusColor: 'green',
+        url: 'https://blog.naver.com/bella_0315',
+        note: '정책 요약표 3장 포함 발행 완료.'
+      },
+      {
+        id: 'b8',
+        title: '산모신생아 건강관리 지원금 조기 소진, 예약 전 체크',
+        cat: '출산·산후조리',
+        catColor: 'pink',
+        date: '11/29',
+        status: '임시저장',
+        statusColor: 'amber',
+        url: 'https://blog.naver.com/bella_0315',
+        note: '예산 소진표·그래프·신청 확인표 3장 삽입 완료.'
+      },
+      {
+        id: 'b9',
+        title: '경기도 부모급여 지급 지연, 12월 합산 지급 대상 정리',
+        cat: '출산·산후조리',
+        catColor: 'pink',
+        date: '11/29',
+        status: '임시저장',
+        statusColor: 'amber',
+        url: 'https://blog.naver.com/bella_0315',
+        note: '지연 인원표·부모급여 기본표 2장 삽입 완료.'
+      },
+      {
+        id: 'b10',
+        title: '출산준비물 후회 없는 새벽 수유 육아 동선 팁 4가지',
+        cat: '육아·아기용품',
+        catColor: 'blue',
+        date: '11/29',
+        status: '임시저장',
+        statusColor: 'amber',
+        url: 'https://blog.naver.com/bella_0315',
+        note: '체크리스트·외출 가방·세 자리 카드 3장 삽입 완료.'
+      },
+      {
+        id: 'b11',
+        title: '살림백서 세럼 체험단 후기',
+        cat: '체험단 · 리빙',
+        catColor: 'green',
+        date: '11/27',
+        status: '발행 완료',
+        statusColor: 'green',
+        url: 'https://blog.naver.com/bella_0315/224495205867',
+        note: '링블 #286018 등록 완료 및 정상 유지 중.'
+      }
+    ];
+
+    const ALARM_ITEMS = [
+      {
+        id: 'a1',
+        emoji: '🎁',
+        title: '12월 임신축하박스 재조사 및 신청',
+        badge: '내일',
+        badgeColor: 'blue',
+        when: '12월 1일(화) 09:30',
+        note: '12월 추첨형·선착순 임신축하박스 오픈 일정 재조사 후 바로 안내드릴 예정이에요.'
+      },
+      {
+        id: 'a2',
+        emoji: '📰',
+        title: '아침 관심 뉴스 3줄 요약 브리핑',
+        badge: '매일',
+        badgeColor: 'purple',
+        when: '08:30 · 임신·부동산·증시/엔화',
+        note: '매일 아침 핵심 뉴스 3줄 요약과 원문 링크를 카드로 정리해 보내드려요.'
+      },
+      {
+        id: 'a3',
+        emoji: '🔥',
+        title: '블로그 육아·임신·출산 소재 추천',
+        badge: '매일',
+        badgeColor: 'purple',
+        when: '09:00 · 기사 + 스레드 인기 주제',
+        note: '겹치지 않는 인기 주제 5선을 추천드리고, 고르신 글만 인플루언서 문체로 임시저장해요.'
+      },
+      {
+        id: 'a4',
+        emoji: '🍼',
+        title: '신생아(0~6개월) 초특가 행사 알림',
+        badge: '매일',
+        badgeColor: 'purple',
+        when: '11:30 · 기안내 제외',
+        note: '파격 초특가·패밀리세일이 새로 열릴 때만 골라서 알려드려요.'
+      },
+      {
+        id: 'a5',
+        emoji: '📊',
+        title: '운동가짐 인스타 카드뉴스 주간 리포트',
+        badge: '매주 월',
+        badgeColor: 'gray',
+        when: '10:00 · @woondonggagym_jh',
+        note: '주간 카드뉴스 반응 변화와 맞춤 기획안 5선을 정리해 드려요.'
+      },
+      {
+        id: 'a6',
+        emoji: '🥕',
+        title: '당근 출산·육아용품 전국 탐색 개시',
+        badge: 'D-33',
+        badgeColor: 'gray',
+        when: '2027년 1월 2일(토) 10:00',
+        note: '정품·상태·희망가 기준으로 출산 준비 리스트 탐색을 시작해요.'
+      }
+    ];
+
+    const LIFE_ITEMS = [
+      {
+        id: 'l1',
+        emoji: '🧴',
+        title: '에센시엘 링블 체험단 (#286045)',
+        badge: '오늘 마감',
+        badgeColor: 'amber',
+        when: '11/30 마감 · 검수 확인',
+        note: '리뷰 링크 등록은 완료됐어요. 업체 검수·수정 요청이 오는지 확인 중이에요.'
+      },
+      {
+        id: 'l2',
+        emoji: '💧',
+        title: '아크메르 링블 체험단 (#286123)',
+        badge: '전체공개 유지',
+        badgeColor: 'green',
+        when: '6개월 유지 조건',
+        note: '리뷰 등록 완료됐으며, 발행일로부터 6개월 이상 전체공개를 유지해야 해요.'
+      },
+      {
+        id: 'l3',
+        emoji: '💆‍♀️',
+        title: '말콤 헤어팩 체험단',
+        badge: 'D-8',
+        badgeColor: 'blue',
+        when: '12월 8일(화)까지 후기 등록',
+        note: '제품 수령 완료 상태로, 마감 전에 실사용 사진과 함께 후기를 올릴 예정이에요.'
+      },
+      {
+        id: 'l4',
+        emoji: '🏋️',
+        title: '운동가짐 12월 당근 쿠폰 · 재등록 TM',
+        badge: '답변 대기',
+        badgeColor: 'blue',
+        when: '오늘 만료 2만 원 쿠폰 연장 여부',
+        note: '당근 소식글은 숲이에게 발행 승인 전달했고, 12월 쿠폰·TM 첫 멘트 확정 대기 중이에요.'
+      },
+      {
+        id: 'l5',
+        emoji: '👶',
+        title: '리안 블프 5일차 1:1 문의',
+        badge: '게시판 대기',
+        badgeColor: 'gray',
+        when: '5일치 묶어 등록 여부 결정',
+        note: '게시판에 5일치 내용을 묶어 문의할지(보안문자 입력 필요) 확인을 기다리고 있어요.'
+      },
+      {
+        id: 'l6',
+        emoji: '🐱',
+        title: '판둬둬 고양이집 · 임부 겨울 치마',
+        badge: '상세 확인 대기',
+        badgeColor: 'gray',
+        when: '구매 품목 선택 시 QR 재인증',
+        note: '추천 5선 중 마음에 드는 품목을 골라주시면 상세 옵션·배송비까지 바로 확인해 드려요.'
+      }
+    ];
+
+    let currentFilter = 'all';
+    const STORAGE_KEY = 'borum_office_checked_v1';
+    let checkedMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    let openMap = {};
+
+    function saveChecked() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedMap));
+    }
+
+    function toggleCheck(id, e) {
+      e.stopPropagation();
+      checkedMap[id] = !checkedMap[id];
+      saveChecked();
+      renderAll();
+    }
+
+    function toggleOpen(id) {
+      openMap[id] = !openMap[id];
+      renderAll();
+    }
+
+    function setFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === filter);
+      });
+      renderAll();
+    }
+
+    function jumpToSection(secId) {
+      setFilter('all');
+      setTimeout(() => {
+        const el = document.getElementById(secId);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 40);
+    }
+
+    function matchesQuery(item, q) {
+      if (!q) return true;
+      const hay = [item.title, item.cat, item.status, item.badge, item.when, item.note]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase();
+      return hay.includes(q.toLowerCase());
+    }
+
+    function renderBlog(q) {
+      const list = BLOG_ITEMS.filter(it => matchesQuery(it, q));
+      const el = document.getElementById('list-blog');
+      document.getElementById('badge-blog').textContent = `${list.length}편`;
+      if (!list.length) {
+        el.innerHTML = `<div class="empty-msg">검색 결과가 없어요.</div>`;
+        return;
+      }
+      el.innerHTML = list.map(it => {
+        const isOpen = !!openMap[it.id];
+        return `
+          <div class="item-row ${isOpen ? 'open' : ''}">
+            <div class="item-main">
+              <div class="item-content" onclick="toggleOpen('${it.id}')">
+                <div class="item-title">${it.title}</div>
+                <div class="item-meta">
+                  <span class="tag ${it.catColor}">${it.cat}</span>
+                  <span class="meta-text">${it.date} ·</span>
+                  <span class="tag ${it.statusColor}">${it.status}</span>
+                </div>
+              </div>
+              <div class="item-actions">
+                <span class="chevron" onclick="toggleOpen('${it.id}')">⌄</span>
+                <a class="icon-btn" href="${it.url}" target="_blank" rel="noopener" title="블로그 열기">↗</a>
+              </div>
+            </div>
+            <div class="item-detail">${it.note}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderCheckList(items, listId, badgeId, badgePrefix, q) {
+      const list = items.filter(it => matchesQuery(it, q));
+      const el = document.getElementById(listId);
+      const remaining = list.filter(it => !checkedMap[it.id]).length;
+      document.getElementById(badgeId).textContent = `${badgePrefix} ${remaining}건`;
+      if (!list.length) {
+        el.innerHTML = `<div class="empty-msg">검색 결과가 없어요.</div>`;
+        return;
+      }
+      el.innerHTML = list.map(it => {
+        const isDone = !!checkedMap[it.id];
+        const isOpen = !!openMap[it.id];
+        return `
+          <div class="item-row ${isDone ? 'done' : ''} ${isOpen ? 'open' : ''}">
+            <div class="item-main">
+              <div class="check-circle ${isDone ? 'checked' : ''}" onclick="toggleCheck('${it.id}', event)">
+                ${isDone ? '✓' : ''}
+              </div>
+              <div class="item-emoji">${it.emoji}</div>
+              <div class="item-content" onclick="toggleOpen('${it.id}')">
+                <div class="item-title">${it.title}</div>
+                <div class="item-meta">
+                  <span class="tag ${it.badgeColor}">${it.badge}</span>
+                  <span class="meta-text">${it.when}</span>
+                </div>
+              </div>
+              <div class="item-actions">
+                <span class="chevron" onclick="toggleOpen('${it.id}')">⌄</span>
+              </div>
+            </div>
+            <div class="item-detail">${it.note}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      const q = document.getElementById('search-input').value.trim();
+      document.getElementById('sec-blog').classList.toggle('hidden', currentFilter !== 'all' && currentFilter !== 'blog');
+      document.getElementById('sec-alarm').classList.toggle('hidden', currentFilter !== 'all' && currentFilter !== 'alarm');
+      document.getElementById('sec-life').classList.toggle('hidden', currentFilter !== 'all' && currentFilter !== 'life');
+
+      renderBlog(q);
+      renderCheckList(ALARM_ITEMS, 'list-alarm', 'badge-alarm', '남은 알림', q);
+      renderCheckList(LIFE_ITEMS, 'list-life', 'badge-life', '확인 대기', q);
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
