@@ -580,17 +580,30 @@
         <div class="sum-icon life">🛍️</div>
         <div class="sum-body">
           <div class="sum-label">체험단·운영 확인 대기</div>
-          <div class="sum-num">6<span>건</span></div>
-          <div class="sum-meta">말콤 카톡 등록 · 운동가짐 12월 소식글</div>
+          <div class="sum-num">1<span>건</span></div>
+          <div class="sum-meta">운동가짐 재등록 TM 멘트 확인 대기</div>
         </div>
       </div>
     </section>
 
+    <div id="sync-bar" style="display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid rgba(17,24,39,0.06);border-radius:16px;padding:10px 14px;margin-bottom:12px;font-size:12.5px;box-shadow:0 2px 8px rgba(0,0,0,0.025);">
+      <span id="sync-status" style="color:#6B7280;font-weight:600;">⚪ GitHub 자동 동기화 미연결</span>
+      <button id="sync-btn" onclick="toggleSyncPanel()" style="border:none;background:#F3F4F6;color:#18181B;font-weight:700;font-size:12px;padding:6px 11px;border-radius:10px;cursor:pointer;">⚙️ 연결하기</button>
+    </div>
+    <div id="sync-panel" style="display:none;background:#fff;border:1px solid rgba(17,24,39,0.08);border-radius:16px;padding:12px 14px;margin-bottom:12px;font-size:12.5px;">
+      <div style="font-weight:700;margin-bottom:6px;color:#18181B;">GitHub 토큰 입력 (폰에만 안전하게 저장돼요)</div>
+      <div style="display:flex;gap:6px;">
+        <input id="gh-token-input" type="password" placeholder="github_pat_..." style="flex:1;padding:8px 10px;border:1px solid #E5E7EB;border-radius:10px;font-size:12.5px;outline:none;" />
+        <button onclick="saveGhToken()" style="border:none;background:#18181B;color:#fff;font-weight:700;font-size:12px;padding:8px 13px;border-radius:10px;cursor:pointer;">저장</button>
+      </div>
+      <div id="sync-msg" style="margin-top:6px;font-size:11.5px;color:#6B7280;"></div>
+    </div>
+
     <nav class="filter-bar">
-      <button class="filter-btn active" data-filter="all" onclick="setFilter('all')">전체 25</button>
+      <button class="filter-btn active" data-filter="all" onclick="setFilter('all')">전체 20</button>
       <button class="filter-btn" data-filter="blog" onclick="setFilter('blog')">블로그 12</button>
       <button class="filter-btn" data-filter="alarm" onclick="setFilter('alarm')">일정·알림 7</button>
-      <button class="filter-btn" data-filter="life" onclick="setFilter('life')">체험단·운영 6</button>
+      <button class="filter-btn" data-filter="life" onclick="setFilter('life')">체험단·운영 1</button>
     </nav>
 
     <div class="search-box">
@@ -633,7 +646,7 @@
           <span>🛍️</span>
           <span>체험단·운영</span>
         </div>
-        <div class="section-badge" id="badge-life">확인 대기 6건</div>
+        <div class="section-badge" id="badge-life">확인 대기 1건</div>
       </div>
       <div class="list-card" id="list-life"></div>
     </section>
@@ -845,68 +858,133 @@
 
     const LIFE_ITEMS = [
       {
-        id: 'l3',
-        emoji: '💆‍♀️',
-        title: '말콤 헤어팩 체험단 (카톡 선물하기)',
-        badge: 'D-7',
-        badgeColor: 'blue',
-        when: '12월 8일(화) 마감 · 원고/사진 완료',
-        note: '보정 사진 5장과 297자 후기 작성 완료! 모바일 카톡 앱에서 등록만 남았어요.'
-      },
-      {
         id: 'l4',
         emoji: '🏋️',
-        title: '운동가짐 12월 당근 소식·쿠폰 & TM',
-        badge: '오늘 발행',
+        title: '운동가짐 재등록 TM 멘트 확인',
+        badge: '답변 대기',
         badgeColor: 'amber',
-        when: '포스터 5장 · 단골 1만 원 쿠폰',
-        note: '오늘 숲이가 당근 소식글 발행 및 12월 단골 쿠폰 등록 예정이며, TM 첫 멘트는 답변 대기 중이에요.'
-      },
-      {
-        id: 'l1',
-        emoji: '🧴',
-        title: '에센시엘 링블 체험단 (#286045)',
-        badge: '검수 확인',
-        badgeColor: 'green',
-        when: '11/30 마감 · 링크 등록 완료',
-        note: '리뷰 링크 등록이 완료돼 업체 검수·수정 요청 유무를 지켜보고 있어요.'
-      },
-      {
-        id: 'l2',
-        emoji: '💧',
-        title: '아크메르 링블 체험단 (#286123)',
-        badge: '전체공개 유지',
-        badgeColor: 'green',
-        when: '6개월 유지 조건',
-        note: '리뷰 등록 완료됐으며, 발행일로부터 6개월 이상 전체공개를 유지해야 해요.'
-      },
-      {
-        id: 'l5',
-        emoji: '👶',
-        title: '리안 블프 5일차 1:1 문의',
-        badge: '게시판 대기',
-        badgeColor: 'gray',
-        when: '5일치 묶어 등록 여부 결정',
-        note: '게시판에 5일치 내용을 묶어 문의할지(보안문자 입력 필요) 확인을 기다리고 있어요.'
-      },
-      {
-        id: 'l6',
-        emoji: '🐱',
-        title: '판둬둬 고양이집 · 임부 겨울 치마',
-        badge: '상세 확인 대기',
-        badgeColor: 'gray',
-        when: '구매 품목 선택 시 QR 재인증',
-        note: '추천 5선 중 마음에 드는 품목을 골라주시면 상세 옵션·배송비까지 바로 확인해 드려요.'
+        when: '12월 당근 소식·쿠폰 발행 완료',
+        note: '오늘 숲이가 당근 소식글 발행 및 12월 단골 1만 원 쿠폰 등록을 완료했어요. 재등록 TM 첫 멘트는 답변 대기 중이에요.'
       }
     ];
 
     let currentFilter = 'all';
     const STORAGE_KEY = 'borum_office_checked_v1';
+    const GH_TOKEN_KEY = 'borum_office_gh_pat_v1';
+    const GH_REPO = 'bella91bae-tech/borum-office';
+    const GH_FILE = 'checks.json';
     let checkedMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
     let openMap = {};
+    let syncTimer = null;
+
+    function updateSyncUI(text, btnText) {
+      const st = document.getElementById('sync-status');
+      const btn = document.getElementById('sync-btn');
+      if (st && text) st.textContent = text;
+      if (btn && btnText) btn.textContent = btnText;
+    }
+
+    function toggleSyncPanel() {
+      const panel = document.getElementById('sync-panel');
+      const isHidden = panel.style.display === 'none';
+      panel.style.display = isHidden ? 'block' : 'none';
+      if (isHidden) {
+        const saved = localStorage.getItem(GH_TOKEN_KEY) || '';
+        document.getElementById('gh-token-input').value = saved;
+      }
+    }
+
+    async function saveGhToken() {
+      const val = document.getElementById('gh-token-input').value.trim();
+      const msg = document.getElementById('sync-msg');
+      if (!val) {
+        localStorage.removeItem(GH_TOKEN_KEY);
+        updateSyncUI('⚪ GitHub 자동 동기화 미연결', '⚙️ 연결하기');
+        msg.textContent = '토큰이 삭제됐어요.';
+        return;
+      }
+      localStorage.setItem(GH_TOKEN_KEY, val);
+      msg.textContent = '연결 확인 중...';
+      const ok = await pushCheckedToGitHub();
+      if (ok) {
+        msg.textContent = '✅ 연결 완료! 이제 체크하면 바로 자동 저장돼요.';
+        setTimeout(() => { document.getElementById('sync-panel').style.display = 'none'; }, 900);
+      } else {
+        msg.textContent = '❌ 토큰 권한(Contents: Read & write)을 다시 확인해 주세요.';
+      }
+    }
+
+    function toBase64Utf8(str) {
+      return btoa(unescape(encodeURIComponent(str)));
+    }
+
+    async function loadRemoteChecks() {
+      try {
+        const res = await fetch(`./${GH_FILE}?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && data.checkedMap) {
+          checkedMap = Object.assign({}, data.checkedMap, checkedMap);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedMap));
+          renderAll();
+        }
+      } catch (e) {}
+    }
+
+    async function pushCheckedToGitHub() {
+      const token = localStorage.getItem(GH_TOKEN_KEY);
+      if (!token) return false;
+      updateSyncUI('🔄 동기화 저장 중...', '⚙️ 설정');
+      try {
+        const apiUrl = `https://api.github.com/repos/${GH_REPO}/contents/${GH_FILE}`;
+        const getRes = await fetch(apiUrl, {
+          headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' }
+        });
+        let sha = undefined;
+        if (getRes.ok) {
+          const existing = await getRes.json();
+          sha = existing.sha;
+        }
+        const allItems = [...ALARM_ITEMS, ...LIFE_ITEMS];
+        const completedItems = allItems
+          .filter(it => checkedMap[it.id])
+          .map(it => ({ id: it.id, title: it.title }));
+        const payload = {
+          checkedMap,
+          completedItems,
+          updatedAt: new Date().toISOString()
+        };
+        const putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            message: 'Sync checked items from Borum Office',
+            content: toBase64Utf8(JSON.stringify(payload, null, 2)),
+            ...(sha ? { sha } : {})
+          })
+        });
+        if (putRes.ok) {
+          updateSyncUI('🟢 GitHub 자동 동기화 연결됨', '⚙️ 설정');
+          return true;
+        }
+        updateSyncUI('🔴 동기화 오류 (토큰 확인)', '⚙️ 재설정');
+        return false;
+      } catch (e) {
+        updateSyncUI('🔴 네트워크 오류', '⚙️ 재설정');
+        return false;
+      }
+    }
 
     function saveChecked() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedMap));
+      if (localStorage.getItem(GH_TOKEN_KEY)) {
+        clearTimeout(syncTimer);
+        syncTimer = setTimeout(() => { pushCheckedToGitHub(); }, 500);
+      }
     }
 
     function toggleCheck(id, e) {
@@ -1025,7 +1103,11 @@
       renderCheckList(LIFE_ITEMS, 'list-life', 'badge-life', '확인 대기', q);
     }
 
+    if (localStorage.getItem(GH_TOKEN_KEY)) {
+      updateSyncUI('🟢 GitHub 자동 동기화 연결됨', '⚙️ 설정');
+    }
     renderAll();
+    loadRemoteChecks();
   </script>
 </body>
 </html>
