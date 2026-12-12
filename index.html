@@ -536,16 +536,16 @@
         <div class="brand-badge">보</div>
         <div class="brand-name">보름 비서실</div>
       </div>
-      <div class="date-pill" id="today-pill">12월 12일 토요일</div>
+      <div class="date-pill" id="today-pill">12월 13일 일요일</div>
     </header>
 
     <section class="hero">
       <div class="day-tag">
         <span class="day-dot"></span>
-        <span>SATURDAY · 12 / 12</span>
+        <span>SUNDAY · 12 / 13</span>
       </div>
       <h1 class="hero-title">해인 님, 오늘도<br />제가 챙겨둘게요</h1>
-      <p class="hero-sub">블로그 22편, 다가오는 알림 11건, 체험단·운영 7건을 한 장에 모았어요.</p>
+      <p class="hero-sub">블로그 23편, 다가오는 알림 12건, 체험단·운영 6건을 한 장에 모았어요.</p>
 
       <div class="hero-chips">
         <div class="hero-chip" onclick="jumpToSection('sec-alarm')">🔥 매일 09:00 블로그 소재</div>
@@ -562,8 +562,8 @@
         <div class="sum-icon blog">📝</div>
         <div class="sum-body">
           <div class="sum-label">블로그 현황</div>
-          <div class="sum-num">22<span>편</span></div>
-          <div class="sum-meta">발행 완료 14 · 임시저장 8 (HAENI LIFE)</div>
+          <div class="sum-num">23<span>편</span></div>
+          <div class="sum-meta">발행 완료 15 · 임시저장 8 (HAENI LIFE)</div>
         </div>
       </div>
 
@@ -571,8 +571,8 @@
         <div class="sum-icon alarm">⏰</div>
         <div class="sum-body">
           <div class="sum-label">다가오는 알림</div>
-          <div class="sum-num">11<span>건</span></div>
-          <div class="sum-meta">09:00 블로그 소재 · 10:00 겨울 2편 &amp; 노출 점검</div>
+          <div class="sum-num">12<span>건</span></div>
+          <div class="sum-meta">09:00 블로그 소재 · 10:00 폴레드 100원딜 · 겨울 2편</div>
         </div>
       </div>
 
@@ -580,8 +580,8 @@
         <div class="sum-icon life">🛍️</div>
         <div class="sum-body">
           <div class="sum-label">체험단·운영 확인 대기</div>
-          <div class="sum-num">7<span>건</span></div>
-          <div class="sum-meta">원고함 14편 · 임신축하박스 12곳 · 욕실 수납</div>
+          <div class="sum-num">6<span>건</span></div>
+          <div class="sum-meta">서양몰 오늘 마감 · 원고함 18편 · 욕실/아기방 수납</div>
         </div>
       </div>
     </section>
@@ -600,10 +600,10 @@
     </div>
 
     <nav class="filter-bar">
-      <button class="filter-btn active" data-filter="all" onclick="setFilter('all')">전체 40</button>
-      <button class="filter-btn" data-filter="blog" onclick="setFilter('blog')">블로그 22</button>
-      <button class="filter-btn" data-filter="alarm" onclick="setFilter('alarm')">일정·알림 11</button>
-      <button class="filter-btn" data-filter="life" onclick="setFilter('life')">체험단·운영 7</button>
+      <button class="filter-btn active" data-filter="all" onclick="setFilter('all')">전체 41</button>
+      <button class="filter-btn" data-filter="blog" onclick="setFilter('blog')">블로그 23</button>
+      <button class="filter-btn" data-filter="alarm" onclick="setFilter('alarm')">일정·알림 12</button>
+      <button class="filter-btn" data-filter="life" onclick="setFilter('life')">체험단·운영 6</button>
     </nav>
 
     <div class="search-box">
@@ -624,7 +624,7 @@
           <span>블로그</span>
           <span class="section-sub">HAENI LIFE · bella_0315</span>
         </div>
-        <div class="section-badge" id="badge-blog">22편</div>
+        <div class="section-badge" id="badge-blog">23편</div>
       </div>
       <div class="list-card" id="list-blog"></div>
     </section>
@@ -635,7 +635,7 @@
           <span>⏰</span>
           <span>일정·알림</span>
         </div>
-        <div class="section-badge" id="badge-alarm">남은 알림 11건</div>
+        <div class="section-badge" id="badge-alarm">남은 알림 12건</div>
       </div>
       <div class="list-card" id="list-alarm"></div>
     </section>
@@ -646,16 +646,27 @@
           <span>🛍️</span>
           <span>체험단·운영</span>
         </div>
-        <div class="section-badge" id="badge-life">확인 대기 7건</div>
+        <div class="section-badge" id="badge-life">확인 대기 6건</div>
       </div>
       <div class="list-card" id="list-life"></div>
     </section>
 
-    <div class="footer-note">보름이가 해인 님 일정을 기준으로 정리했어요 · 2026.12.12</div>
+    <div class="footer-note">보름이가 해인 님 일정을 기준으로 정리했어요 · 2026.12.13</div>
   </div>
 
   <script>
     const BLOG_ITEMS = [
+      {
+        id: 'b23',
+        title: '속건조 때문에 바꾼 PDRN크림, 끌레브 EPP 크림 3일차 솔직 후기',
+        cat: '체험단 · 뷰티',
+        catColor: 'green',
+        date: '12/12',
+        status: '발행 완료',
+        statusColor: 'green',
+        url: 'https://blog.naver.com/bella_0315/224513758052',
+        note: '12월 12일 저녁 8시 발행 완료 · 보정 사진 반영 및 PDRN크림 후기.'
+      },
       {
         id: 'b22',
         title: '벨샵 양주 눈썹문신&입술문신, L컬 속눈썹펌 찐후기',
@@ -665,7 +676,7 @@
         status: '발행 완료',
         statusColor: 'green',
         url: 'https://blog.naver.com/bella_0315/224512270186',
-        note: '12월 11일 낮 12시 발행 완료 · 양주 덕계동 벨샵 속눈썹펌 후기.'
+        note: '12월 11일 낮 12시 발행 완료 · 양주 벨샵 속눈썹펌 블로그 탭 1위 노출 확인.'
       },
       {
         id: 'b16',
@@ -959,19 +970,28 @@
         id: 'a10',
         emoji: '🍼',
         title: '폴레드데이 100원딜 품목 알림',
-        badge: '진행 중',
+        badge: '오늘 마감',
         badgeColor: 'purple',
-        when: '12/10~13 10:00 · 오늘(12/12) 카시트·아브 각 5개',
-        note: '12월 10~13일 매일 오전 10시 100원딜 품목을 확인해 알려드려요. 오늘(12일) 카시트·아브 각 5개, 내일(13일) 에어러브 5개입니다.'
+        when: '12/13(일) 10:00 · 마지막 날 (에어러브 5개 예정)',
+        note: '12월 10~13일 폴레드데이 마지막 날입니다. 오전 10시에 100원딜 품목을 확인해 알려드려요.'
       },
       {
         id: 'a6',
         emoji: '🥕',
         title: '당근 출산·육아용품 전국 탐색 개시',
-        badge: 'D-21',
+        badge: 'D-20',
         badgeColor: 'gray',
         when: '2027년 1월 2일(토) 10:00',
         note: '정품·상태·희망가 기준으로 출산 준비 리스트 탐색을 시작해요.'
+      },
+      {
+        id: 'a13',
+        emoji: '🎁',
+        title: '2027년 3월 임신축하박스 신청 재개',
+        badge: 'D-79',
+        badgeColor: 'gray',
+        when: '2027년 3월 2일(화) 10:00',
+        note: '요청에 따라 3월로 미뤄 예약했어요. 주민번호 마스킹 임신확인서 안전본을 보관 중입니다.'
       },
       {
         id: 'a12',
@@ -1006,20 +1026,11 @@
       {
         id: 'l7',
         emoji: '🎀',
-        title: 'HAENI LIFE 원고함(홈판 14편) 업로드 대기',
-        badge: '원고함 개편',
+        title: 'HAENI LIFE 원고함(18편) 발행 대기',
+        badge: '베베숲 등',
         badgeColor: 'amber',
-        when: '홈판 14편 정예화 · 블록 에디터 적용 완료',
-        note: '원고함 미니앱을 홈판용 14편과 블록 에디터로 개편해 두었어요. 복사 버튼으로 바로 발행하실 수 있어요.'
-      },
-      {
-        id: 'l10',
-        emoji: '🎁',
-        title: '임신축하박스 12곳 신청 & 산모수첩 사진',
-        badge: '입력 대기',
-        badgeColor: 'amber',
-        when: '산모수첩 사진 · 카카오/네이버 로그인 · 쁘리마쥬 비밀번호',
-        note: '조건 통과 12곳이 로그인·산모수첩 사진 단계에서 대기 중이에요. 주시면 바로 신청 이어가요.'
+        when: '홈판 14편 + 겨울 2편 + 끌레브 + 베베숲 마음박스 53회차',
+        note: '어젯밤 추가한 베베숲 마음박스 53회차 소문내기 글까지 원고함(총 18편)에 올라가 있어요. 복사 버튼으로 바로 발행하실 수 있어요.'
       },
       {
         id: 'l11',
@@ -1033,11 +1044,11 @@
       {
         id: 'l12',
         emoji: '🛁',
-        title: '욕실·거울장 치수 측정 & 판둬둬 수납 구매',
-        badge: '치수 대기',
+        title: '욕실 치수 측정 & 판둬둬 수납·아기방 검색어',
+        badge: '키워드 완료',
         badgeColor: 'amber',
-        when: '거울장 안쪽 · 변기 옆 틈새 · 거품기/변기솔',
-        note: '치수를 재서 알려주시면 거울장 정리함과 판둬둬 직배송 최저가·옵션을 맞춰드려요.'
+        when: '거울장·욕실 치수 / 문걸이·벽걸이 바스켓·아기방 인테리어 추가',
+        note: '판둬둬 미니앱에 잠옷 문걸이·벽걸이 바스켓·아기방 인테리어·수유소파 검색어를 반영해 두었어요. 거울장·욕실 치수를 재서 알려주시면 최저가 옵션을 맞춰드려요.'
       },
       {
         id: 'l6',
@@ -1060,11 +1071,11 @@
       {
         id: 'l5',
         emoji: '🛍️',
-        title: '서양몰(~12/13)·블랑101 특가 & 쌀먹 대시보드 입력',
-        badge: '답변 대기',
+        title: '서양몰(오늘 마감)·블랑101 특가 & 쌀먹 대시보드',
+        badge: '오늘 마감',
         badgeColor: 'amber',
-        when: '서양몰(코드 1120405W26)·블랑101 대리구매 / 패널 아이디·추천코드',
-        note: '서양몰 패밀리세일(~12/13)과 블랑101 대리 구매 여부, 그리고 쌀먹 대시보드의 패널 가입·추천코드 입력을 기다리고 있어요.'
+        when: '서양몰 패밀리세일 ~12/13(코드 1120405W26) · 패널 추천코드',
+        note: '서양몰 패밀리세일이 오늘(13일) 마감이에요! 블랑101 대리 구매 여부와 쌀먹 대시보드 패널 아이디·추천코드 입력을 기다리고 있어요.'
       }
     ];
 
