@@ -196,8 +196,25 @@ function toggleM(id) {
   renderRoster();
 }
 
+let cachedGroqModels = null;
+async function getGroqModels(apiKey) {
+  if (cachedGroqModels) return cachedGroqModels;
+  try {
+    const r = await fetch("https://api.groq.com/openai/v1/models", {
+      headers: { "Authorization": "Bearer " + apiKey }
+    });
+    const d = await r.json();
+    const list = (d.data || [])
+      .map(x => x.id)
+      .filter(id => !/whisper|guard|tts|safeguard|orpheus|playai/i.test(id));
+    if (list.length) cachedGroqModels = list;
+  } catch (e) {}
+  return cachedGroqModels || ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "meta-llama/llama-4-scout-17b-16e-instruct", "qwen/qwen3-32b"];
+}
+
 async function callGroq(apiKey, prompt, role, idx) {
-  const model = (idx % 2 === 0) ? "llama-3.3-70b-versatile" : "llama-3.1-8b-instant";
+  const models = await getGroqModels(apiKey);
+  const model = models[idx % models.length];
   const r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
     method: "POST",
     headers: { "Content-Type": "application/json", "Authorization": "Bearer " + apiKey },
