@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>💬 매장 리뷰 답글함 (공용)</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --surface: #181b22;
+    --surface-2: #222631;
+    --border: #2c3140;
+    --text: #f3f5f8;
+    --muted: #9aa3b2;
+    --accent: #ccfa2b;
+    --accent-text: #111317;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --red: #f87171;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
+    padding-bottom: calc(32px + env(safe-area-inset-bottom));
+  }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 16px; }
+  .header { margin-bottom: 14px; }
+  .brand-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .brand-input {
+    background: var(--surface); border: 1px solid var(--border); color: var(--accent);
+    font-size: 13px; font-weight: 700; padding: 6px 10px; border-radius: 8px; width: 170px;
+  }
+  h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.3px; }
+  .sub { margin: 4px 0 0; font-size: 12px; color: var(--muted); }
+  .stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0;
+  }
+  .stat {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 10px; text-align: center;
+  }
+  .stat .num { font-size: 18px; font-weight: 800; color: var(--accent); }
+  .stat .lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 14px; margin-bottom: 12px;
+  }
+  .card-title { font-size: 14px; font-weight: 700; margin: 0 0 10px; display: flex; align-items: center; justify-content: space-between; }
+  textarea, input[type="text"], select {
+    width: 100%; background: var(--surface-2); border: 1px solid var(--border);
+    color: var(--text); border-radius: 10px; padding: 10px 12px; font-size: 13px;
+    font-family: inherit; outline: none;
+  }
+  textarea { resize: vertical; min-height: 76px; line-height: 1.5; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    border-radius: 10px; padding: 9px 12px; font-size: 13px; font-weight: 600;
+    cursor: pointer; font-family: inherit;
+  }
+  .btn.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 800; }
+  .btn.sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+  .btn.active { border-color: var(--accent); color: var(--accent); background: rgba(204,250,43,0.1); }
+  .btn.done { border-color: var(--green); color: var(--green); background: rgba(52,211,153,0.12); }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .badge {
+    font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px;
+    background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
+  }
+  .badge.naver { color: #34d399; border-color: rgba(52,211,153,0.35); }
+  .badge.carrot { color: #fb923c; border-color: rgba(251,146,60,0.35); }
+  .badge.other { color: #60a5fa; border-color: rgba(96,165,250,0.35); }
+  .review-box {
+    background: var(--surface-2); border-radius: 10px; padding: 10px 12px;
+    font-size: 13px; line-height: 1.55; margin: 8px 0 10px; white-space: pre-wrap;
+  }
+  .tone-row { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+  .actions { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+  .toast {
+    position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(20px); opacity: 0;
+    background: #1f2430; color: #fff; border: 1px solid var(--accent);
+    padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    transition: all 0.2s; pointer-events: none; z-index: 99;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div class="brand-row">
+      <input id="brandInput" class="brand-input" type="text" value="우리 매장" placeholder="매장명 입력" />
+      <span style="font-size:11px;color:var(--muted);">← 매장명 바꾸면 답글에 자동 반영</span>
+    </div>
+    <h1>💬 매장 리뷰 답글함</h1>
+    <p class="sub">리뷰 원문을 넣으면 3가지 톤으로 바로 답글을 만들어 복사·완료 체크할 수 있어요.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="num" id="stTotal">0</div><div class="lbl">전체 리뷰</div></div>
+    <div class="stat"><div class="num" id="stWait">0</div><div class="lbl">답글 대기</div></div>
+    <div class="stat"><div class="num" id="stDone" style="color:var(--green);">0</div><div class="lbl">답글 완료</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">✨ 새 리뷰 즉석 답글 만들기</div>
+    <div class="row-2">
+      <select id="newPlat">
+        <option value="naver">네이버 플레이스</option>
+        <option value="carrot">당근 비즈프로필</option>
+        <option value="other">카카오·구글맵</option>
+      </select>
+      <select id="newMood">
+        <option value="good">👍 칭찬·만족 리뷰</option>
+        <option value="warn">🙏 아쉬움·개선 요청 리뷰</option>
+      </select>
+    </div>
+    <input id="newAuthor" type="text" placeholder="작성자 닉네임 (예: 헬린이99)" style="margin-bottom:8px;" />
+    <textarea id="newReview" placeholder="고객이 남긴 리뷰 원문을 붙여넣어 주세요..."></textarea>
+    <div class="actions">
+      <button class="btn primary" style="width:100%;" onclick="addReview()">✍️ 맞춤 답글 3종 생성해서 추가하기</button>
+    </div>
+  </div>
+
+  <div class="chips">
+    <button class="btn sm active" data-filter="all" onclick="setFilter('all', this)">전체</button>
+    <button class="btn sm" data-filter="wait" onclick="setFilter('wait', this)">답글 대기</button>
+    <button class="btn sm" data-filter="done" onclick="setFilter('done', this)">답글 완료</button>
+    <button class="btn sm" data-filter="naver" onclick="setFilter('naver', this)">네이버</button>
+    <button class="btn sm" data-filter="carrot" onclick="setFilter('carrot', this)">당근</button>
+  </div>
+
+  <div id="list"></div>
+</div>
+<div id="toast" class="toast"></div>
+
+<script>
+const KEY_BRAND = "shared_review_brand";
+const KEY_ITEMS = "shared_review_items_v1";
+
+const DEFAULT_ITEMS = [
+  {
+    id: "sample_1",
+    plat: "naver",
+    author: "동네단골회원",
+    date: "오늘",
+    mood: "good",
+    text: "기구가 다양하고 매장이 전체적으로 엄청 깔끔해요! 처음 와서 헤매고 있었는데 트레이너분이 친절하게 자세 봐주셔서 편하게 운동했습니다.",
+    tone: "warm",
+    done: false,
+    customReply: ""
+  },
+  {
+    id: "sample_2",
+    plat: "carrot",
+    author: "운동초보",
+    date: "어제",
+    mood: "warn",
+    text: "시설은 깨끗해서 좋은데 저녁 피크타임에 인기 있는 기구는 대기가 조금 있네요. 그래도 직원분들이 정리 잘 해주셔서 좋습니다.",
+    tone: "trust",
+    done: false,
+    customReply: ""
+  }
+];
+
+let brand = localStorage.getItem(KEY_BRAND) || "우리 매장";
+let items = JSON.parse(localStorage.getItem(KEY_ITEMS) || "null") || DEFAULT_ITEMS;
+let currentFilter = "all";
+
+document.getElementById("brandInput").value = brand;
+document.getElementById("brandInput").addEventListener("input", (e) => {
+  brand = e.target.value.trim() || "우리 매장";
+  localStorage.setItem(KEY_BRAND, brand);
+  render();
+});
+
+function save() {
+  localStorage.setItem(KEY_ITEMS, JSON.stringify(items));
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2000);
+}
+
+function extractKeyword(text) {
+  const kws = ["청결", "깔끔", "깨끗", "기구", "머신", "친절", "자세", "티칭", "주차", "분위기", "스피닝", "샤워실", "대기"];
+  const found = kws.filter(k => text.includes(k));
+  return found.length ? found.slice(0, 2).join("·") : "매장 이용";
+}
+
+function buildReply(item, tone) {
+  const b = brand;
+  const kw = extractKeyword(item.text);
+  if (item.mood === "warn") {
+    if (tone === "warm") {
+      return `안녕하세요, ${item.author}님! ${b} 찾아주시고 소중한 의견 남겨주셔서 감사해요 😊\n말씀해주신 ${kw} 부분에서 불편함 느끼셨을 텐데 죄송한 마음입니다.\n피크타임 동선과 기구 순환도 더 세심하게 챙겨서 다음엔 훨씬 쾌적하게 운동하실 수 있게 개선할게요! 언제든 편하게 말씀해 주세요 🙏`;
+    }
+    if (tone === "trust") {
+      return `안녕하세요, ${b}입니다. 귀한 시간 내어 솔직한 후기 남겨주셔서 감사합니다.\n언급해주신 ${kw} 관련 불편 사항은 내부적으로 바로 공유하여 운영 시간대별 관리와 안내를 보완하겠습니다.\n앞으로도 회원님께서 쾌적한 환경에서 운동에 집중하실 수 있도록 꼼꼼히 살피겠습니다.`;
+    }
+    return `${item.author}님, 솔직한 피드백 정말 감사합니다! ${b}입니다 🙌\n${kw} 부분은 저희도 더 신경 써서 바로 보완하도록 할게요.\n혹시 방문하실 때 붐비는 시간대 피하고 싶으시면 데스크에서 여유 시간대나 대체 머신 루틴도 안내해 드리고 있으니 편하게 물어봐 주세요!`;
+  }
+  if (tone === "warm") {
+    return `${item.author}님, 정성스러운 리뷰 너무 감사드려요! 😊\n특히 ${kw} 좋게 봐주셔서 준비하고 관리하는 저희도 힘이 팍팍 납니다 ㅎㅎ\n운동하시다가 기구 세팅이나 자세 궁금한 부분 있으시면 언제든 편하게 불러주세요. 오늘도 득근하세요! 💪`;
+  }
+  if (tone === "trust") {
+    return `안녕하세요, ${b}입니다. 따뜻한 후기 남겨주셔서 진심으로 감사합니다.\n말씀해주신 ${kw} 부분을 좋게 평가해주셔서 감사드리며, 앞으로도 회원님들이 안전하고 쾌적하게 운동하실 수 있도록 시설과 티칭 퀄리티 꾸준히 유지하겠습니다.\n다음 방문 때도 기분 좋은 운동 시간 되시길 바랍니다!`;
+  }
+  return `${item.author}님 반갑습니다, ${b}입니다! 🙌\n${kw} 만족하셨다니 정말 다행이에요!\n오실 때마다 더 편하게 운동하실 수 있도록 항상 쾌적하게 유지해 둘게요. 다음 운동 때도 반갑게 뵙겠습니다 😊`;
+}
+
+function addReview() {
+  const plat = document.getElementById("newPlat").value;
+  const mood = document.getElementById("newMood").value;
+  const author = document.getElementById("newAuthor").value.trim() || "방문 회원";
+  const text = document.getElementById("newReview").value.trim();
+  if (!text) { showToast("리뷰 원문을 먼저 입력해 주세요!"); return; }
+  items.unshift({
+    id: "rev_" + Date.now(),
+    plat, mood, author, date: "방금", text,
+    tone: "warm", done: false, customReply: ""
+  });
+  save();
+  document.getElementById("newAuthor").value = "";
+  document.getElementById("newReview").value = "";
+  showToast("맞춤 답글이 생성됐어요!");
+  render();
+}
+
+function setFilter(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll(".chips .btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  render();
+}
+
+function setTone(id, tone) {
+  const it = items.find(x => x.id === id);
+  if (!it) return;
+  it.tone = tone;
+  it.customReply = "";
+  save();
+  render();
+}
+
+function updateReply(id, val) {
+  const it = items.find(x => x.id === id);
+  if (!it) return;
+  it.customReply = val;
+  save();
+}
+
+function toggleDone(id) {
+  const it = items.find(x => x.id === id);
+  if (!it) return;
+  it.done = !it.done;
+  save();
+  render();
+}
+
+function copyReply(id) {
+  const it = items.find(x => x.id === id);
+  if (!it) return;
+  const text = it.customReply || buildReply(it, it.tone);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast("답글이 복사됐어요!")).catch(() => fallbackCopy(text));
+  } else {
+    fallbackCopy(text);
+  }
+}
+function fallbackCopy(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); showToast("답글이 복사됐어요!"); } catch(e) { showToast("직접 복사해 주세요"); }
+  document.body.removeChild(ta);
+}
+
+function removeReview(id) {
+  items = items.filter(x => x.id !== id);
+  save();
+  render();
+}
+
+function platLabel(p) {
+  if (p === "naver") return '<span class="badge naver">네이버 플레이스</span>';
+  if (p === "carrot") return '<span class="badge carrot">당근</span>';
+  return '<span class="badge other">카카오·구글</span>';
+}
+
+function render() {
+  const total = items.length;
+  const doneCnt = items.filter(x => x.done).length;
+  document.getElementById("stTotal").textContent = total;
+  document.getElementById("stWait").textContent = total - doneCnt;
+  document.getElementById("stDone").textContent = doneCnt;
+
+  const filtered = items.filter(x => {
+    if (currentFilter === "wait") return !x.done;
+    if (currentFilter === "done") return x.done;
+    if (currentFilter === "naver") return x.plat === "naver";
+    if (currentFilter === "carrot") return x.plat === "carrot";
+    return true;
+  });
+
+  const el = document.getElementById("list");
+  if (!filtered.length) {
+    el.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);font-size:13px;">표시할 리뷰가 없어요.</div>';
+    return;
+  }
+
+  el.innerHTML = filtered.map(it => {
+    const replyText = it.customReply || buildReply(it, it.tone);
+    return `
+      <div class="card">
+        <div class="card-title">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            ${platLabel(it.plat)}
+            <span>${it.author}</span>
+            <span style="font-size:11px;color:var(--muted);font-weight:500;">· ${it.date}</span>
+          </div>
+          <button class="btn sm ${it.done ? 'done' : ''}" onclick="toggleDone('${it.id}')">${it.done ? '✅ 답글 완료' : '⬜ 완료 체크'}</button>
+        </div>
+        <div class="review-box">${it.text.replace(/</g,'&lt;')}</div>
+        <div class="tone-row">
+          <button class="btn sm ${it.tone==='warm'?'active':''}" onclick="setTone('${it.id}','warm')">😊 다정·친근</button>
+          <button class="btn sm ${it.tone==='trust'?'active':''}" onclick="setTone('${it.id}','trust')">💪 전문·신뢰</button>
+          <button class="btn sm ${it.tone==='revisit'?'active':''}" onclick="setTone('${it.id}','revisit')">🎁 소통·재방문</button>
+        </div>
+        <textarea oninput="updateReply('${it.id}', this.value)">${replyText.replace(/</g,'&lt;')}</textarea>
+        <div class="actions">
+          <button class="btn primary" style="flex:1;" onclick="copyReply('${it.id}')">📋 답글 복사하기</button>
+          <button class="btn" onclick="removeReview('${it.id}')" style="color:var(--red);">삭제</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+render();
+</script>
+</body>
+</html>
