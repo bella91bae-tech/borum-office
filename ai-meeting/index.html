@@ -212,7 +212,7 @@ async function callGroq(apiKey, prompt, role, idx) {
   });
   const d = await r.json();
   if (d.error) return `⚠️ 오류(${d.error.code || r.status}): ${d.error.message}`;
-  return d.choices?.[0]?.message?.content || "응답을 받지 못했습니다.";
+  return d.choices?.[0]?.message?.content || `⚠️ 응답 비어있음(${r.status}): ${JSON.stringify(d).slice(0,120)}`;
 }
 
 async function callGemini(apiKey, prompt, role) {
