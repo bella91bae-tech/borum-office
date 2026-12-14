@@ -227,12 +227,14 @@ async function callGroq(apiKey, prompt, role, idx) {
         { role: "system", content: `너는 한국 헬스장·비즈니스 마케팅 전문가('${role}')다. 반드시 자연스러운 한국어로만, 횡설수설 없이 핵심만 2~3줄로 실전 조언하라.` },
         { role: "user", content: prompt }
       ],
-      max_tokens: 700
+      max_tokens: 1024
     })
   });
   const d = await r.json();
   if (d.error) return `⚠️ 오류(${d.error.code || r.status}): ${d.error.message}`;
-  return d.choices?.[0]?.message?.content || `⚠️ 응답 비어있음(${r.status}): ${JSON.stringify(d).slice(0,120)}`;
+  let out = d.choices?.[0]?.message?.content || "";
+  out = out.replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
+  return out || `⚠️ 응답 비어있음(${r.status}): ${JSON.stringify(d).slice(0,120)}`;
 }
 
 async function callGemini(apiKey, prompt, role) {
