@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>애드짐 영상 클립 스튜디오</title>
+<style>
+  :root {
+    --bg: #0a0b0a;
+    --surface: #141614;
+    --surface-2: #1c1f1c;
+    --border: rgba(255, 255, 255, 0.09);
+    --text: #f3f5f2;
+    --muted: #9aa198;
+    --accent: #ccfa2b;
+    --accent-ink: #0a0b0a;
+    --ok: #35d07f;
+    --warn: #ffb020;
+    --radius: 16px;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f4f5f0;
+      --surface: #ffffff;
+      --surface-2: #eceee7;
+      --border: rgba(15, 20, 12, 0.1);
+      --text: #141712;
+      --muted: #5e655a;
+      --accent: #22261e;
+      --accent-ink: #ccfa2b;
+      --ok: #138a4d;
+      --warn: #c77800;
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.5;
+  }
+  .wrap {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 18px 16px calc(92px + env(safe-area-inset-bottom));
+  }
+
+  .header { margin-bottom: 14px; }
+  .brand {
+    font-size: 11px;
+    font-family: "JetBrains Mono", monospace;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 2px 0 0;
+    font-family: "Do Hyeon", "Pretendard", sans-serif;
+    font-size: 25px;
+    font-weight: 400;
+  }
+
+  .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .tab-btn {
+    background: var(--surface);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 11px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .tab-btn.active {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-color: transparent;
+  }
+
+  .stats {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .stat-pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 7px 12px;
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .stat-pill b {
+    color: var(--text);
+    font-family: "JetBrains Mono", monospace;
+  }
+
+  .filters {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    margin-bottom: 14px;
+  }
+  .filter-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .filter-btn.active {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-color: transparent;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 14px;
+    transition: all 0.2s ease;
+  }
+  .card.is-selected-sc {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent), 0 8px 24px rgba(204, 250, 43, 0.15);
+  }
+  .sc-select-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--surface-2);
+    border-radius: 12px;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+  }
+  .sc-check-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    transition: all 0.2s ease;
+  }
+  .sc-check-btn.checked {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-color: transparent;
+  }
+  .selected-pill {
+    font-size: 11px;
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+  .clip-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .badges {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    color: var(--text);
+  }
+  .badge.ver {
+    font-family: "JetBrains Mono", monospace;
+    color: var(--accent-ink);
+    background: var(--accent);
+  }
+  .badge.status-done { color: var(--ok); }
+  .badge.status-working { color: var(--warn); }
+
+  .card-title { margin: 0; font-size: 18px; font-weight: 700; }
+  .card-meta { margin-top: 4px; font-size: 13px; color: var(--muted); }
+
+  .status-select {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .timeline {
+    background: var(--surface-2);
+    border-radius: 12px;
+    padding: 12px;
+    margin: 12px 0;
+    font-size: 13px;
+  }
+  .timeline-head {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .scene-row {
+    display: flex;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--border);
+  }
+  .scene-row:last-child { border-bottom: none; }
+  .scene-time {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    color: var(--muted);
+    min-width: 72px;
+  }
+
+  .editor-box {
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+    margin-top: 12px;
+  }
+  .preview-wrap {
+    display: flex;
+    justify-content: center;
+    margin: 8px 0 14px;
+  }
+  .preview-phone {
+    width: 210px;
+    aspect-ratio: 9 / 16;
+    border-radius: 18px;
+    border: 2px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    padding: 12px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    transition: background 0.25s ease;
+  }
+  .preview-phone.mood-dark {
+    background: radial-gradient(circle at 50% 25%, rgba(204,250,43,0.18), transparent 55%), linear-gradient(160deg, #131614 0%, #070807 100%);
+    color: #ffffff;
+  }
+  .preview-phone.mood-bright {
+    background: radial-gradient(circle at 70% 20%, rgba(255,216,155,0.45), transparent 60%), linear-gradient(160deg, #f4ece0 0%, #dcd0be 100%);
+    color: #1c1a17;
+  }
+  .preview-phone.mood-fast {
+    background: radial-gradient(circle at 30% 30%, rgba(255,75,43,0.35), transparent 55%), linear-gradient(160deg, #1f0e10 0%, #0a0607 100%);
+    color: #ffffff;
+  }
+  .preview-phone.mood-calm {
+    background: radial-gradient(circle at 50% 20%, rgba(100,160,255,0.22), transparent 60%), linear-gradient(160deg, #141c2b 0%, #0b1019 100%);
+    color: #f4f7fb;
+  }
+  .pv-top-tag {
+    font-size: 10px;
+    font-family: "JetBrains Mono", monospace;
+    opacity: 0.75;
+    display: flex;
+    justify-content: space-between;
+    z-index: 2;
+  }
+  .pv-stage {
+    position: relative;
+    flex: 1;
+    width: 100%;
+  }
+  .pv-sub-pos {
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    transform: translateY(-50%);
+    display: flex;
+    justify-content: center;
+  }
+  .pv-sub {
+    display: inline-block;
+    text-align: center;
+    word-break: keep-all;
+    max-width: 100%;
+    transition: all 0.1s ease;
+  }
+  .pv-bgm {
+    font-size: 10px;
+    opacity: 0.72;
+    text-align: center;
+    border-top: 1px solid rgba(128,128,128,0.22);
+    padding-top: 6px;
+    z-index: 2;
+  }
+
+  /* CapCut sub-tabs inside editor */
+  .cc-tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    margin-bottom: 10px;
+    padding-bottom: 2px;
+  }
+  .cc-tab {
+    background: var(--surface-2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .cc-tab.active {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-color: transparent;
+  }
+  .cc-panel { display: none; }
+  .cc-panel.active { display: block; }
+
+  .editor-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin: 10px 0 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .val-readout {
+    font-family: "JetBrains Mono", monospace;
+    color: var(--text);
+    font-size: 12px;
+  }
+  .chip-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .opt-chip {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 6px 11px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .opt-chip.selected {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-color: transparent;
+  }
+
+  .swatch-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .swatch {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    cursor: pointer;
+    position: relative;
+  }
+  .swatch.selected {
+    border-color: var(--accent);
+    transform: scale(1.12);
+    box-shadow: 0 0 0 2px var(--bg);
+  }
+
+  .slider-input {
+    width: 100%;
+    accent-color: var(--accent);
+    height: 24px;
+    cursor: pointer;
+  }
+
+  .text-input {
+    width: 100%;
+    min-height: 66px;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 14px;
+    resize: vertical;
+    margin-top: 4px;
+  }
+  .text-input.single {
+    min-height: 40px;
+    resize: none;
+  }
+  .text-input::placeholder { color: var(--muted); }
+
+  .actions-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+    border-radius: 12px;
+    padding: 11px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    text-align: center;
+  }
+  .btn.primary {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-color: transparent;
+    grid-column: span 2;
+  }
+
+  .bottom-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    z-index: 40;
+  }
+  .bottom-inner {
+    max-width: 820px;
+    margin: 0 auto;
+    display: flex;
+    gap: 8px;
+  }
+  .bottom-btn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 700;
+    font-size: 14px;
+    padding: 12px;
+    border-radius: 12px;
+  }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div class="brand">REELS & CLIP · CAPCUT STUDIO</div>
+    <h1>🎬 릴스·클립 스튜디오 (공유용)</h1>
+  </div>
+
+  <div class="tabs">
+    <button type="button" class="tab-btn active" data-tab="clips">🎬 클립 제작·수정</button>
+    <button type="button" class="tab-btn" data-tab="scenarios">📝 시나리오 기획실</button>
+  </div>
+
+  <!-- TAB 1: CLIPS -->
+  <section id="tabClips">
+    <div class="stats" id="statsBar"></div>
+    <div class="filters" id="filterBar">
+      <button class="filter-btn active" data-filter="all">전체</button>
+      <button class="filter-btn" data-filter="working">제작중</button>
+      <button class="filter-btn" data-filter="done">완성됨</button>
+      <button class="filter-btn" data-filter="uploaded">업로드 완료</button>
+    </div>
+    <div id="clipList"></div>
+  </section>
+
+  <!-- TAB 2: SCENARIOS -->
+  <section id="tabScenarios" class="hidden">
+    <div class="card">
+      <div class="editor-label">🎯 영상 기획 성격 선택</div>
+      <div class="chip-group" id="scTypeSelector">
+        <button type="button" class="opt-chip selected" data-sctype="review">💬 회원 솔직 후기성</button>
+        <button type="button" class="opt-chip" data-sctype="info">🏋️ 애드짐 정보성</button>
+        <button type="button" class="opt-chip" data-sctype="event">🎉 행사·이벤트 공지용</button>
+      </div>
+
+      <div class="editor-label">⏱️ 영상 길이 (20초~1분 매번 다르게)</div>
+      <div class="chip-group" id="scLenSelector">
+        <button type="button" class="opt-chip selected" data-sclen="auto">🎲 알아서 매번 다르게 (20초~1분)</button>
+        <button type="button" class="opt-chip" data-sclen="short">⚡ 20~30초 (임팩트)</button>
+        <button type="button" class="opt-chip" data-sclen="mid">⏱️ 35~45초 (디테일 팁)</button>
+        <button type="button" class="opt-chip" data-sclen="long">🎬 50초~1분 (풀루틴)</button>
+      </div>
+
+      <div id="scGuideBox" style="margin-top:14px;">
+        <div class="badges" id="scBadges"><span class="badge ver">인스타 릴스 · 찐사람 말투</span><span class="badge">썸네일 후킹 필수</span></div>
+        <h2 class="card-title" id="scTitle">인스타·클립 회원 후기성 대본 기획</h2>
+        <div class="card-meta" id="scMeta">AI 티·밤티 싹 빼고, 실제 인플루언서 릴스처럼 날것의 구어체("헬스장 기부천사였던 사람 손...", "솔직히 낚시인 줄 ㅋㅋ")와 1초 컷 썸네일 후킹으로 짜드려요.</div>
+      </div>
+
+      <div class="editor-label" id="scTopicLabel">💡 원하는 후기 주제 · 상황 (비워둬도 OK)</div>
+      <textarea id="topicInput" class="text-input" placeholder="예: 덤벨존 눈치 보여서 런닝머신만 타다 정착한 썰 / 5,500원 스피닝 일일권 솔직 체험"></textarea>
+
+      <div class="actions-row">
+        <button type="button" class="btn primary" id="scCustomBtn">✍️ 이 주제로 바로 생성</button>
+        <button type="button" class="btn primary" id="scAutoBtn" style="background:var(--surface-2);color:var(--text);border:1px solid var(--border);">🎲 주제 없이 바로 생성</button>
+      </div>
+      <div style="margin-top:8px;text-align:right;">
+        <span style="font-size:12px;color:var(--muted);">💡 위 버튼으로 즉시 생성하고 아래 칸에서 직접 수정할 수 있어요</span>
+      </div>
+      
+    </div>
+
+    <div id="scenarioList"></div>
+  </section>
+</div>
+
+<div class="bottom-bar">
+  <div class="bottom-inner">
+    <button type="button" class="bottom-btn" onclick="copyActiveScenario()" style="border:none;cursor:pointer;font-family:inherit;">📋 체크한 시나리오 전체 복사하기</button>
+  </div>
+</div>
+
+<script>
+const DEFAULT_CLIPS = [
+  {
+    id: "sample_clip",
+    title: "가이드 · 원본 영상을 올리시면 여기에 쌓여요",
+    format: "캡컷 릴스 9:16",
+    version: "v1 가이드",
+    status: "working",
+    meta: "채팅방에 영상(.mp4)을 올리시면 인스타 인플루언서 릴스 톤으로 컷·자막·썸네일 후킹을 입혀 등록해 드려요.",
+    thumbHook: "런닝머신 1시간 타지 마세요 제발...",
+    scenes: [
+      { time: "썸네일", text: "표지 후킹: 런닝머신 1시간 타지 마세요 제발..." },
+      { time: "0:00~0:03", text: "도입 후킹 컷 + 굵은 고딕 볼트라임 강조 자막" },
+      { time: "0:03~0:15", text: "핵심 동작 2~3컷 빠른 전환 + 날것의 구어체 자막" },
+      { time: "0:15~0:22", text: "저장 유도 마무리 (저장해두고 퇴근 후 고고 🤙)" }
+    ],
+    caption: "오늘 헬스장 가서 뭐 할지 막막하다면? 고민하지 말고 이 순서대로만 도세요 💪\n\n저장해두고 헬스장 가기 전에 켜놓고 따라 하기 🤙\n같이 운동할 친구 소환 @\n",
+    tags: "#애드짐 #헬린이루틴 #오운완 #운동루틴"
+  }
+];
+
+const DEFAULT_SCENARIOS = [
+  {
+    id: "sc_review_gym",
+    type: "review",
+    typeLabel: "💬 회원 솔직 후기성 (인스타·클립)",
+    title: "런닝머신만 타던 헬스장 기부천사의 솔직 정착 썰",
+    length: "22초 · 숏폼",
+    thumbHook: "헬스장 가면 런닝머신만 타는 사람 손 🙋‍♀️",
+    hook: "솔직히 헬스장 등록하고 덤벨존 눈치 보여서 런닝머신만 타다 집 가는 사람... 저요 ㅋㅋㅋ",
+    cuts: [
+      { time: "0:00~0:04", shot: "1인칭 POV 헬스장 입구 들어가며 쭈뼛거리는 컷", sub: "덤벨존 가면 눈치 보여서 맨날 런닝머신만 탔거든요?" },
+      { time: "0:04~0:10", shot: "넓은 머신존 전경 훑으며 핀 머신 잡는 컷", sub: "근데 여긴 기구 간격 넓고 핀만 꽂으면 끝이라 눈치 1도 안 보임" },
+      { time: "0:10~0:17", shot: "레그프레스 10회 편하게 미는 컷", sub: "헤매고 있으면 쌤들이 쓱 와서 1초 만에 짚어주심 ㅋㅋ" },
+      { time: "0:17~0:22", shot: "땀 닦고 거울 셀카 찰칵 찍고 퇴근하는 컷", sub: "헬스장 기부천사 탈출... 분들 네이버 지도 저장 필수!" }
+    ],
+    capcutTip: "캡컷 팁: 컷당 2~3초 빠른 템포, 톡톡 튀는 팝 효과음, 자막은 흰색+검은테두리(볼트라임 포인트)"
+  },
+  {
+    id: "sc_info_latpull",
+    type: "info",
+    typeLabel: "🏋️ 애드짐 전문 정보성 (릴스 팁)",
+    title: "랫풀다운 당길 때 등 안 먹고 팔만 털리는 이유",
+    length: "35초 · 미들 팁",
+    thumbHook: "랫풀다운 팔만 아픈 이유 1초 교정",
+    hook: "랫풀다운 당기는데 등은 멀쩡하고 팔만 아프다? 제발 이렇게 하지 마세요...",
+    cuts: [
+      { time: "0:00~0:04", shot: "바 잡고 어깨 솟은 채 끙끙 당기는 컷 (빨간 X)", sub: "헬스장 가면 열에 아홉은 다 이러고 계심 ㅠㅠ" },
+      { time: "0:04~0:12", shot: "트레이너가 가슴 들고 어깨 툭 내려주는 교정 컷 (초록 O)", sub: "당기기 전에 가슴 들고 어깨부터 주머니 쪽으로 툭 떨구기!" },
+      { time: "0:12~0:20", shot: "손가락 빼고 갈고리처럼 걸치는 썸리스 그립 클로즈업", sub: "바 꽉 쥐지 마세요! 갈고리처럼 걸어야 전완근에 힘 빠집니다" },
+      { time: "0:20~0:28", shot: "팔꿈치 옆구리에 꽂으며 등 접히는 컷", sub: "팔로 당기는 거 아님 ❌ 팔꿈치로 내 등 뒤를 찌른다는 느낌!" },
+      { time: "0:28~0:35", shot: "트레이너 엄지척 컷", sub: "오늘 등 운동할 때 바로 써먹어보세요! 까먹기 전에 저장 꾹 💪" }
+    ],
+    capcutTip: "캡컷 팁: 2번째 컷에 줌인(Zoom-in) 효과음, 핵심 키워드는 볼트라임/옐로우 강조"
+  },
+  {
+    id: "sc_info_beginner_routine",
+    type: "info",
+    typeLabel: "🏋️ 애드짐 전문 정보성 (1분 풀루틴)",
+    title: "퇴근하고 50분 컷! 헬린이 머신 3대 순서 (이것만 외우세요)",
+    length: "55초 · 풀루틴",
+    thumbHook: "헬스장 가서 뭐 하지? 50분 루틴 종결",
+    hook: "오늘 헬스장 가서 뭐 하지? 막막하면 그냥 이 영상 켜두고 순서대로 따라오세요.",
+    cuts: [
+      { time: "0:00~0:05", shot: "헬스장 문 열고 들어와 물병 내려놓는 컷", sub: "초보가 기웃거리다 시간 버리지 않는 딱 3가지 루틴!" },
+      { time: "0:05~0:18", shot: "1단계 레그프레스 셋업 & 10회 시범", sub: "1단계 하체: 레그프레스 발판 중간에 발 두고 15개 3세트" },
+      { time: "0:18~0:30", shot: "2단계 체스트프레스 셋업 & 10회 시범", sub: "2단계 가슴: 손잡이 겨드랑이 라인 맞추고 가슴 펴서 15개" },
+      { time: "0:30~0:42", shot: "3단계 랫풀다운 셋업 & 10회 시범", sub: "3단계 등: 어깨 떨구고 팔꿈치 옆구리에 꽂기 15개" },
+      { time: "0:42~0:50", shot: "런닝머신 경사도 3 걷는 컷", sub: "마무리: 경사 3, 속도 6으로 20분 걷고 샤워하면 50분 컷!" },
+      { time: "0:50~0:55", shot: "뿌듯하게 땀 닦으며 퇴근하는 컷", sub: "이것만 주 3회 돌아도 군살 싹 빠집니다. 저장해두기 🤙" }
+    ],
+    capcutTip: "캡컷 팁: 1단계/2단계/3단계 배지 그래픽, 비트감 있는 전환 효과음"
+  },
+  {
+    id: "sc_event_spinning",
+    type: "event",
+    typeLabel: "🎉 행사·이벤트 공지용 (릴스 특가)",
+    title: "이번 달 한정! 신규 회원 체험 특가 오픈",
+    length: "20초 · 특가 공지",
+    thumbHook: "스피닝 5,500원 실화? 🚲",
+    hook: "헬스장 등록하려고 알아보다가 이 혜택 보고 솔직히 낚시인 줄 알았는데...",
+    cuts: [
+      { time: "0:00~0:04", shot: "스피닝 룸 네온 조명 켜지며 빠른 줌인", sub: "진짜 이 가격 맞더라고요 ㅋㅋㅋ 이번 달 한정 오픈!" },
+      { time: "0:04~0:10", shot: "신나는 EDM 비트에 맞춰 땀 뻘뻘 페달링 컷", sub: "노래 비트 미쳤고 10분 만에 땀 폭포 터져서 지루할 틈 없음" },
+      { time: "0:10~0:15", shot: "당근/네이버 예약창 쓱 보여주는 컷", sub: "평일 아침/저녁 3타임인데 타임당 딱 10명 선착순이래요" },
+      { time: "0:15~0:20", shot: "센터 로고 + 하단 가리키기", sub: "마감되기 전에 지금 바로 프로필 링크나 당근에서 자리 잡으세요 👇" }
+    ],
+    capcutTip: "캡컷 팁: 20초 빠른 텐션, 33,000원→5,500원 숫자 크게 볼트라임/레드 강조"
+  }
+];
+
+const SCENARIO_POOL = [
+  ...DEFAULT_SCENARIOS,
+  {
+    type: "review",
+    lenGroup: "short",
+    typeLabel: "💬 회원 솔직 후기성 (인스타·클립)",
+    title: "헬스장 3군데 옮기고 여기 정착한 찐이유",
+    length: "28초 · 숏폼",
+    thumbHook: "헬스장 고를 때 제발 이것부터 보세요",
+    hook: "솔직히 헬스장 다 거기서 거기인 줄 알았는데 3개월 다녀보니까 이게 진짜 크더라고요...",
+    cuts: [
+      { time: "0:00~0:04", shot: "헬스장 탈의실/파우더룸 지나 머신존 들어오는 1인칭 컷", sub: "시설 깨끗한 건 기본이고, 제일 좋았던 건 딱 두 가지!" },
+      { time: "0:04~0:12", shot: "피크타임인데도 기구 기다리지 않고 바로 타는 컷", sub: "퇴근 시간 7시에 와도 머신 웨이팅 없이 바로 탈 수 있음" },
+      { time: "0:12~0:20", shot: "트레이너가 지나가다 자세 슬쩍 봐주는 컷", sub: "PT 영업 1도 없는데 자세 이상하면 쌤들이 지나가다 툭 봐주심 ㅋㅋ" },
+      { time: "0:20~0:28", shot: "문 열고 나가는 뒷모습 + 오운완 인증", sub: "집에서 가까운데 쾌적하기까지 하면 끝난 거죠 뭐~ 애드짐 추천!" }
+    ],
+    capcutTip: "캡컷 팁: 브이로그 템포, 2~3초 빠른 컷 전환, 밝은 로파이 BGM"
+  },
+  {
+    type: "review",
+    lenGroup: "mid",
+    typeLabel: "💬 회원 솔직 후기성 (인스타·클립)",
+    title: "야근하고 10시에 와도 운동하게 되는 이유",
+    length: "40초 · 미들 팁",
+    thumbHook: "퇴근 후 헬스장 가는 게 제일 힘든 사람 ✋",
+    hook: "야근하고 집에 누우면 그대로 기절하잖아요? 저도 그랬는데 요즘 주 4회 출석 찍는 중 ㅋㅋ",
+    cuts: [
+      { time: "0:00~0:05", shot: "지친 얼굴로 헬스장 문 열고 들어오는 컷", sub: "진짜 침대 유혹 이기고 여기까지 오는 게 제일 힘듦 ㅠㅠ" },
+      { time: "0:05~0:16", shot: "운동복 갈아입고 거울 앞 스트레칭 컷", sub: "근데 일단 와서 조명 켜진 거울 보면 갑자기 의욕 솟아요" },
+      { time: "0:16~0:28", shot: "케이블 로우 당기며 땀 뻘뻘 흘리는 컷", sub: "조명 맛집이라 운동할 맛 남 ㅋㅋㅋ 땀 쫙 빼면 스트레스 풀려요" },
+      { time: "0:28~0:40", shot: "텀블러 들고 상쾌하게 나가는 컷", sub: "샤워까지 딱 1시간 컷! 직장인분들 오늘도 오운완 합시다!" }
+    ],
+    capcutTip: "캡컷 팁: 1인칭 공감 스토리텔링, 따뜻한 톤 색감, 감성 자막"
+  },
+  {
+    type: "review",
+    lenGroup: "long",
+    typeLabel: "💬 회원 솔직 후기성 (인스타·클립)",
+    title: "5,500원 스피닝 일일 체험 타다 영혼 털린 썰",
+    length: "52초 · 풀루틴",
+    thumbHook: "체험권 끊고 운동하다 땀 홍수 난 썰 🔥",
+    hook: "체험권 이벤트 보고 궁금해서 바로 예약하고 가봤는데요...",
+    cuts: [
+      { time: "0:00~0:06", shot: "예약 내역 인증 + 스피닝 룸 입장", sub: "솔직히 부담 없는 가격이라 가볍게 체험하러 왔거든요?" },
+      { time: "0:06~0:20", shot: "조명 꺼지고 네온 켜지며 신나게 페달 밟는 컷", sub: "근데 노래 나오고 조명 바뀌니까 클럽 온 줄 ㅋㅋㅋ 텐션 미쳤음" },
+      { time: "0:20~0:36", shot: "30분 뒤 땀범벅 된 모습 + 물 마시는 컷", sub: "허벅지 터질 것 같고 땀이 비 오듯 쏟아지는데 시간 순삭됨" },
+      { time: "0:36~0:52", shot: "수업 끝나고 엄지척 + 센터 전경", sub: "런닝머신 지루해서 못 타는 분들 무조건 추천! 선착순이라 미리 예약하세요" }
+    ],
+    capcutTip: "캡컷 팁: 비트에 맞춰 컷 전환(비트 싱크), 네온 글로우 자막"
+  },
+  {
+    type: "info",
+    lenGroup: "short",
+    typeLabel: "🏋️ 애드짐 전문 정보성 (릴스 팁)",
+    title: "런닝머신 30분 타도 살 안 빠지는 사람 특징",
+    length: "25초 · 숏폼",
+    thumbHook: "런닝머신 경사도 0으로 뛰면 손해인 이유",
+    hook: "런닝머신 그냥 평지로 1시간씩 뛰지 마세요! 무릎만 아프고 칼로리 덜 탑니다.",
+    cuts: [
+      { time: "0:00~0:05", shot: "경사도 0으로 힘겹게 뛰는 모습 (빨간 X)", sub: "평지로 무작정 뛰면 무릎 관절만 닳아요 ㅠㅠ" },
+      { time: "0:05~0:13", shot: "계기판 인클라인 3~5, 속도 6 세팅하는 손 클로즈업", sub: "경사도 3~5만 올리고 속도 6으로 빠르게 걸어보세요!" },
+      { time: "0:13~0:20", shot: "손잡이 안 잡고 팔 흔들며 파워워킹하는 측면 컷", sub: "이때 손잡이 잡으면 효과 반토막! 팔 크게 흔들고 엉덩이 힘!" },
+      { time: "0:20~0:25", shot: "트레이너 끄덕이며 엄지척", sub: "딱 20분만 타도 땀 폭발합니다. 오늘 바로 세팅 바꿔보세요 🔥" }
+    ],
+    capcutTip: "캡컷 팁: 계기판 숫자 줌인, 핵심 수치(경사 3·속도 6) 볼트 라임 강조"
+  },
+  {
+    type: "info",
+    lenGroup: "mid",
+    typeLabel: "🏋️ 애드짐 전문 정보성 (릴스 팁)",
+    title: "직장인 거북목·라운드숄더 폼롤러 3분 순삭 루틴",
+    length: "42초 · 미들 팁",
+    thumbHook: "어깨 뭉침·거북목? 폼롤러 딱 3분만 타세요",
+    hook: "하루 종일 모니터 보느라 어깨 돌덩이 된 분들, 운동 전에 딱 이것만 하고 시작하세요.",
+    cuts: [
+      { time: "0:00~0:06", shot: "어깨 웅크리고 목 아파하는 컷", sub: "라운드숄더 상태로 운동하면 어깨만 다칩니다 ❌" },
+      { time: "0:06~0:18", shot: "폼롤러 날개뼈 아래에 대고 만세하며 가슴 펴는 컷", sub: "1. 폼롤러 날개뼈 아래에 대고 만세 10번! 굽은 등 쫙 펴져요" },
+      { time: "0:18~0:30", shot: "폼롤러 세로로 눕고 팔로 W자 그리는 컷", sub: "2. 세로로 누워서 팔 W자로 내리기 10번! 말린 어깨 순삭" },
+      { time: "0:30~0:42", shot: "트레이너 바른 자세로 서서 인사", sub: "운동 전 3분 투자로 가동범위가 확 달라집니다. 저장해두고 매일 하세요!" }
+    ],
+    capcutTip: "캡컷 팁: 1번·2번 스텝 배지, 차분하고 깔끔한 정보 전달 톤"
+  },
+  {
+    type: "event",
+    lenGroup: "short",
+    typeLabel: "🎉 행사·이벤트 공지용 (릴스 특가)",
+    title: "연말인데 살찔 걱정? 12월 한정 4개월 패키지 오픈!",
+    length: "25초 · 숏폼",
+    thumbHook: "12월 연말 등록 시 혜택이 이만큼? 🎄",
+    hook: "연말 모임 많다고 운동 1월부터 하려고 미루셨죠? 근데 12월에 등록하는 게 훨씬 이득인 이유!",
+    cuts: [
+      { time: "0:00~0:06", shot: "연말 분위기 센터 전경 + 인포메이션 컷", sub: "지금 등록하면 연말 4개월 패키지 특가 그대로 적용됩니다!" },
+      { time: "0:06~0:14", shot: "1:1 OT 코칭받는 모습", sub: "혼자 방치 ❌ 기본 오리엔테이션으로 머신 세팅까지 싹 잡아드려요" },
+      { time: "0:14~0:25", shot: "당근/네이버 지도 안내 + 센터 로고", sub: "새해 다짐 1월에 가면 비싸요 ㅠㅠ 12월 특가 끝나기 전에 문의 주세요 👇" }
+    ],
+    capcutTip: "캡컷 팁: 경쾌한 연말 BGM, 4개월 패키지 혜택 볼트라임 강조"
+  },
+  {
+    type: "event",
+    lenGroup: "mid",
+    typeLabel: "🎉 행사·이벤트 공지용 (릴스 특가)",
+    title: "애드짐 처음이면 무조건 챙겨야 하는 당근 단골 혜택 💸",
+    length: "30초 · 미들 팁",
+    thumbHook: "주민이면 놓치면 손해인 헬스장 혜택",
+    hook: "동두천에서 헬스장 알아보고 계신다면, 당근 단골 맺고 이것부터 챙기세요!",
+    cuts: [
+      { time: "0:00~0:06", shot: "당근 앱 애드짐 비즈프로필 화면", sub: "당근에서 '애드짐 지행점' 검색하고 단골만 눌러도 혜택이 쏙!" },
+      { time: "0:06~0:18", shot: "스피닝 룸 + 머신존 교차 컷", sub: "신규 회원 첫 달 특별 할인 + 1만원 추가 혜택까지 열려있어요" },
+      { time: "0:18~0:30", shot: "카운터에서 반갑게 맞이하는 컷", sub: "고민만 하다 연말 다 갑니다! 체험 먼저 해보고 결정하세요 🙌" }
+    ],
+    capcutTip: "캡컷 팁: 당근 화면 줌인 + 손가락 탭 애니메이션, 빠른 전환"
+  }
+];
+
+const FONTS = [
+  { name: "굵은 고딕", css: "'Do Hyeon', 'Pretendard', sans-serif" },
+  { name: "둥근 주아체", css: "'Jua', 'Pretendard', sans-serif" },
+  { name: "감성 명조", css: "'Hahmlet', serif" },
+  { name: "헤비 임팩트", css: "'Black Han Sans', 'Do Hyeon', sans-serif" }
+];
+
+const TEXT_COLORS = [
+  { name: "화이트", hex: "#FFFFFF" },
+  { name: "볼트 라임", hex: "#CCFA2B" },
+  { name: "옐로우", hex: "#FFD600" },
+  { name: "블랙", hex: "#111111" },
+  { name: "코랄 레드", hex: "#FF4D4D" }
+];
+
+const BG_STYLES = ["없음", "둥근 박스", "캡슐 알약", "반투명 바"];
+const BG_COLORS = [
+  { name: "블랙", rgb: "0,0,0" },
+  { name: "화이트", rgb: "255,255,255" },
+  { name: "라임", rgb: "204,250,43" },
+  { name: "레드", rgb: "220,38,38" }
+];
+
+const STROKES = ["없음", "테두리", "그림자", "네온 글로우"];
+const STROKE_COLORS = [
+  { name: "블랙", hex: "#000000" },
+  { name: "화이트", hex: "#FFFFFF" },
+  { name: "볼트 라임", hex: "#CCFA2B" },
+  { name: "옐로우", hex: "#FFD600" },
+  { name: "코랄 레드", hex: "#FF4D4D" },
+  { name: "스카이 블루", hex: "#38BDF8" }
+];
+const MOODS = ["다크 헬스장(네온)", "밝은 데일리 브이로그", "빠른 컷+고텐션 BGM", "차분한 정보 전달"];
+
+let activeFilter = "all";
+
+function getClips() {
+  try {
+    const raw = localStorage.getItem("shared_clip_projects");
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return DEFAULT_CLIPS;
+}
+
+function getScenarios() {
+  try {
+    const raw = localStorage.getItem("shared_clip_scenarios");
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return DEFAULT_SCENARIOS;
+}
+
+function defaultEdit() {
+  return {
+    font: "굵은 고딕",
+    size: 16,
+    letterSpacing: 0,
+    lineHeight: 1.35,
+    posY: 75,
+    color: "#FFFFFF",
+    bgStyle: "둥근 박스",
+    bgColor: "0,0,0",
+    bgAlpha: 65,
+    stroke: "그림자",
+    strokeColor: "#000000",
+    strokeWidth: 2,
+    mood: "다크 헬스장(네온)",
+    pvMode: "sub",
+    previewText: "런닝머신 그냥 뛰지 마세요\n이것만 바꾸면 2배 빠집니다",
+    thumbHookText: "헬스장 가서 뭐 하지?\n50분 루틴 종결 🔥",
+    memo: "",
+    ccTab: "font"
+  };
+}
+
+function getEditState(id) {
+  try {
+    const raw = localStorage.getItem("shared_clip_edit_" + id);
+    if (raw) return Object.assign(defaultEdit(), JSON.parse(raw));
+  } catch (e) {}
+  return defaultEdit();
+}
+
+function saveEditState(id, data) {
+  localStorage.setItem("shared_clip_edit_" + id, JSON.stringify(data));
+  localStorage.setItem("shared_clip_active_id", id);
+}
+
+function getCaptionState(id, c) {
+  const cap = localStorage.getItem("shared_clip_cap_" + id);
+  const tags = localStorage.getItem("shared_clip_tags_" + id);
+  return {
+    cap: cap !== null ? cap : (c.caption || ""),
+    tags: tags !== null ? tags : (c.tags || "")
+  };
+}
+
+function getStatus(id, fallback) {
+  return localStorage.getItem("shared_clip_status_" + id) || fallback;
+}
+
+function applyPreviewStyle(cardEl, edit) {
+  const phone = cardEl.querySelector(".preview-phone");
+  const posEl = cardEl.querySelector(".pv-sub-pos");
+  const subEl = cardEl.querySelector(".pv-sub");
+  const bgmEl = cardEl.querySelector(".pv-bgm");
+  if (!phone || !posEl || !subEl) return;
+
+  phone.className = "preview-phone " + (
+    edit.mood === "밝은 데일리 브이로그" ? "mood-bright" :
+    edit.mood === "빠른 컷+고텐션 BGM" ? "mood-fast" :
+    edit.mood === "차분한 정보 전달" ? "mood-calm" : "mood-dark"
+  );
+  if (bgmEl) bgmEl.textContent = "🎵 " + edit.mood;
+
+  posEl.style.top = edit.posY + "%";
+
+  const fontObj = FONTS.find(f => f.name === edit.font) || FONTS[0];
+  subEl.style.fontFamily = fontObj.css;
+  subEl.style.fontSize = edit.size + "px";
+  subEl.style.letterSpacing = edit.letterSpacing + "px";
+  subEl.style.lineHeight = edit.lineHeight;
+  subEl.style.color = edit.color;
+
+  // Background
+  const alpha = (edit.bgAlpha || 65) / 100;
+  if (edit.bgStyle === "없음") {
+    subEl.style.background = "transparent";
+    subEl.style.padding = "2px 4px";
+    subEl.style.borderRadius = "0";
+  } else if (edit.bgStyle === "둥근 박스") {
+    subEl.style.background = `rgba(${edit.bgColor},${alpha})`;
+    subEl.style.padding = "6px 10px";
+    subEl.style.borderRadius = "8px";
+  } else if (edit.bgStyle === "캡슐 알약") {
+    subEl.style.background = `rgba(${edit.bgColor},${alpha})`;
+    subEl.style.padding = "6px 14px";
+    subEl.style.borderRadius = "999px";
+  } else if (edit.bgStyle === "반투명 바") {
+    subEl.style.background = `rgba(${edit.bgColor},${alpha})`;
+    subEl.style.padding = "6px 12px";
+    subEl.style.borderRadius = "3px";
+    subEl.style.width = "100%";
+  }
+  if (edit.bgStyle !== "반투명 바") subEl.style.width = "auto";
+
+  // Stroke / Shadow (CapCut paint-order: stroke fill)
+  const sw = edit.strokeWidth || 2;
+  const sc = edit.strokeColor || "#000000";
+  subEl.style.paintOrder = "stroke fill";
+  subEl.style.webkitTextStroke = "0px transparent";
+  if (edit.stroke === "테두리" || edit.stroke === "검은 테두리" || edit.stroke === "흰 테두리") {
+    const lineCol = edit.stroke === "흰 테두리" ? "#FFFFFF" : (edit.stroke === "검은 테두리" ? "#000000" : sc);
+    subEl.style.webkitTextStroke = `${sw}px ${lineCol}`;
+    subEl.style.textShadow = "0 1px 2px rgba(0,0,0,0.3)";
+  } else if (edit.stroke === "그림자") {
+    subEl.style.textShadow = `0 ${Math.max(1, Math.round(sw * 0.8))}px ${sw * 2}px ${sc}`;
+  } else if (edit.stroke === "네온 글로우") {
+    subEl.style.textShadow = `0 0 ${sw * 3}px ${sc}, 0 0 ${sw * 6}px ${sc}`;
+  } else {
+    subEl.style.textShadow = "none";
+  }
+
+  subEl.innerText = edit.pvMode === "thumb"
+    ? (edit.thumbHookText || "헬스장 가서 뭐 하지?\n50분 루틴 종결 🔥")
+    : (edit.previewText || "애드짐 자막 미리보기");
+  if (edit.pvMode === "thumb") {
+    posEl.style.top = "45%";
+    subEl.style.fontSize = Math.min(26, (edit.size || 16) + 3) + "px";
+  }
+}
+
+function renderClips() {
+  const clips = getClips();
+  let cWorking = 0, cDone = 0, cUploaded = 0;
+  clips.forEach(c => {
+    const st = getStatus(c.id, c.status);
+    if (st === "working") cWorking++;
+    else if (st === "done") cDone++;
+    else if (st === "uploaded") cUploaded++;
+  });
+
+  document.getElementById("statsBar").innerHTML = `
+    <div class="stat-pill">전체 <b>${clips.length}</b></div>
+    <div class="stat-pill">제작중 <b>${cWorking}</b></div>
+    <div class="stat-pill">완성 <b>${cDone}</b></div>
+    <div class="stat-pill">업로드 <b>${cUploaded}</b></div>
+  `;
+
+  const listEl = document.getElementById("clipList");
+  listEl.innerHTML = "";
+
+  const selectedScId = localStorage.getItem("shared_clip_selected_sc_id") || "sc_review_gym";
+  const activeSc = getScenarios().find(x => x.id === selectedScId) || getScenarios()[0];
+  if (activeSc) {
+    const scBanner = document.createElement("div");
+    scBanner.className = "card is-selected-sc";
+    scBanner.style.padding = "14px";
+    scBanner.style.marginBottom = "14px";
+    scBanner.style.background = "var(--surface-2)";
+    scBanner.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <span class="badge ver">🎯 기획실에서 체크된 제작 시나리오</span>
+        <button type="button" class="btn" style="padding:4px 10px;font-size:11px;" onclick="document.querySelector('[data-tab=scenarios]').click()">기획실에서 변경</button>
+      </div>
+      <div style="font-size:16px;font-weight:700;color:var(--text);">${activeSc.title}</div>
+      <div style="font-size:13px;color:var(--muted);margin-top:3px;">후킹: "${activeSc.hook}" · ${activeSc.length}</div>
+    `;
+    listEl.appendChild(scBanner);
+  }
+
+  const filtered = clips.filter(c => {
+    const st = getStatus(c.id, c.status);
+    return activeFilter === "all" || st === activeFilter;
+  });
+
+  if (filtered.length === 0) {
+    listEl.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);">해당 상태의 영상이 아직 없어요.</div>`;
+    return;
+  }
+
+  filtered.forEach(c => {
+    const st = getStatus(c.id, c.status);
+    const edit = getEditState(c.id);
+    const capState = getCaptionState(c.id, c);
+    const card = document.createElement("div");
+    card.className = "card";
+    card.dataset.clipId = c.id;
+
+    const statusBadgeClass = st === "done" || st === "uploaded" ? "status-done" : "status-working";
+    const statusLabel = st === "working" ? "제작중" : (st === "done" ? "완성됨" : "업로드 완료");
+
+    card.innerHTML = `
+      <div class="clip-top">
+        <div>
+          <div class="badges">
+            <span class="badge ver">${c.version}</span>
+            <span class="badge">${c.format}</span>
+            <span class="badge ${statusBadgeClass}">${statusLabel}</span>
+          </div>
+          <h2 class="card-title">${c.title}</h2>
+          <div class="card-meta">${c.meta}</div>
+        </div>
+        <select class="status-select" data-id="${c.id}">
+          <option value="working" ${st === "working" ? "selected" : ""}>제작중</option>
+          <option value="done" ${st === "done" ? "selected" : ""}>완성됨</option>
+          <option value="uploaded" ${st === "uploaded" ? "selected" : ""}>업로드 완료</option>
+        </select>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-head">🎬 캡컷 컷 구성</div>
+        ${(c.scenes || []).map(s => `
+          <div class="scene-row">
+            <span class="scene-time">${s.time}</span>
+            <span>${s.text}</span>
+          </div>
+        `).join("")}
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-head">📝 인스타 캡션 · 해시태그 (나눠서 수정 가능)</div>
+        <div class="editor-label" style="margin-top:4px;">본문 캡션</div>
+        <textarea class="text-input clip-cap-input" data-capkey="cap" placeholder="인스타 본문 내용을 입력하세요">${capState.cap}</textarea>
+        <div class="editor-label">해시태그</div>
+        <textarea class="text-input single clip-tags-input" data-capkey="tags" placeholder="#애드짐 #오운완">${capState.tags}</textarea>
+      </div>
+
+      <div class="editor-box">
+        <div class="editor-label" style="justify-content:space-between;">
+          <span>📱 캡컷 실시간 릴스 미리보기</span>
+          <div class="chip-group" data-kind="pvMode" style="margin:0;">
+            <button type="button" class="opt-chip ${(edit.pvMode || "sub") === "sub" ? "selected" : ""}" data-val="sub" style="padding:3px 9px;font-size:11px;">🎬 본문 자막</button>
+            <button type="button" class="opt-chip ${edit.pvMode === "thumb" ? "selected" : ""}" data-val="thumb" style="padding:3px 9px;font-size:11px;">🖼️ 썸네일 표지</button>
+          </div>
+        </div>
+        <div class="preview-wrap">
+          <div class="preview-phone">
+            <div class="pv-top-tag"><span>애 드 짐</span><span>9:16</span></div>
+            <div class="pv-stage">
+              <div class="pv-sub-pos"><div class="pv-sub"></div></div>
+            </div>
+            <div class="pv-bgm"></div>
+          </div>
+        </div>
+
+        <div class="cc-tabs">
+          <button type="button" class="cc-tab ${edit.ccTab === "font" ? "active" : ""}" data-cctab="font">🔤 글꼴·크기</button>
+          <button type="button" class="cc-tab ${edit.ccTab === "style" ? "active" : ""}" data-cctab="style">🎨 색·배경·테두리</button>
+          <button type="button" class="cc-tab ${edit.ccTab === "pos" ? "active" : ""}" data-cctab="pos">📐 간격·위치·분위기</button>
+        </div>
+
+        <!-- PANEL 1: FONT & SIZE -->
+        <div class="cc-panel ${edit.ccTab === "font" ? "active" : ""}" data-panel="font">
+          <div class="editor-label">글꼴</div>
+          <div class="chip-group" data-kind="font">
+            ${FONTS.map(f => `<button type="button" class="opt-chip ${edit.font === f.name ? "selected" : ""}" data-val="${f.name}">${f.name}</button>`).join("")}
+          </div>
+
+          <div class="editor-label">글씨 크기 <span class="val-readout" data-read="size">${edit.size}px</span></div>
+          <input type="range" class="slider-input" data-slider="size" min="11" max="26" step="1" value="${edit.size}">
+
+          <div class="editor-label">미리보기 본문 자막 테스트</div>
+          <textarea class="text-input single" data-field="previewText" placeholder="미리보기 자막을 직접 쳐보세요">${edit.previewText}</textarea>
+
+          <div class="editor-label">🖼️ 썸네일 표지 후킹 문구 테스트</div>
+          <textarea class="text-input single" data-field="thumbHookText" placeholder="썸네일에 들어갈 1초 후킹 문구">${edit.thumbHookText || ""}</textarea>
+        </div>
+
+        <!-- PANEL 2: COLOR & BACKGROUND & STROKE -->
+        <div class="cc-panel ${edit.ccTab === "style" ? "active" : ""}" data-panel="style">
+          <div class="editor-label">글자 색상</div>
+          <div class="swatch-row" data-swatch="color">
+            ${TEXT_COLORS.map(tc => `<button type="button" class="swatch ${edit.color === tc.hex ? "selected" : ""}" style="background:${tc.hex}" title="${tc.name}" data-val="${tc.hex}"></button>`).join("")}
+          </div>
+
+          <div class="editor-label">자막 배경 모양</div>
+          <div class="chip-group" data-kind="bgStyle">
+            ${BG_STYLES.map(b => `<button type="button" class="opt-chip ${edit.bgStyle === b ? "selected" : ""}" data-val="${b}">${b}</button>`).join("")}
+          </div>
+
+          <div class="editor-label">배경 색상</div>
+          <div class="swatch-row" data-swatch="bgColor">
+            ${BG_COLORS.map(bc => `<button type="button" class="swatch ${edit.bgColor === bc.rgb ? "selected" : ""}" style="background:rgb(${bc.rgb})" title="${bc.name}" data-val="${bc.rgb}"></button>`).join("")}
+          </div>
+
+          <div class="editor-label">배경 불투명도 <span class="val-readout" data-read="bgAlpha">${edit.bgAlpha}%</span></div>
+          <input type="range" class="slider-input" data-slider="bgAlpha" min="15" max="100" step="5" value="${edit.bgAlpha}">
+
+          <div class="editor-label">외곽선 · 그림자</div>
+          <div class="chip-group" data-kind="stroke">
+            ${STROKES.map(s => `<button type="button" class="opt-chip ${(edit.stroke === s || (s === "테두리" && (edit.stroke === "검은 테두리" || edit.stroke === "흰 테두리"))) ? "selected" : ""}" data-val="${s}">${s}</button>`).join("")}
+          </div>
+
+          <div class="editor-label">외곽선 · 그림자 색상</div>
+          <div class="swatch-row" data-swatch="strokeColor">
+            ${STROKE_COLORS.map(sc => `<button type="button" class="swatch ${edit.strokeColor === sc.hex ? "selected" : ""}" style="background:${sc.hex}" title="${sc.name}" data-val="${sc.hex}"></button>`).join("")}
+          </div>
+
+          <div class="editor-label">외곽선 · 그림자 두께 <span class="val-readout" data-read="strokeWidth">${edit.strokeWidth}px</span></div>
+          <input type="range" class="slider-input" data-slider="strokeWidth" min="1" max="8" step="0.5" value="${edit.strokeWidth}">
+        </div>
+
+        <!-- PANEL 3: SPACING, POSITION & MOOD -->
+        <div class="cc-panel ${edit.ccTab === "pos" ? "active" : ""}" data-panel="pos">
+          <div class="editor-label">자막 상하 위치 (Y) <span class="val-readout" data-read="posY">${edit.posY}%</span></div>
+          <input type="range" class="slider-input" data-slider="posY" min="12" max="88" step="1" value="${edit.posY}">
+
+          <div class="editor-label">글자 간격 (자간) <span class="val-readout" data-read="letterSpacing">${edit.letterSpacing}px</span></div>
+          <input type="range" class="slider-input" data-slider="letterSpacing" min="-1" max="6" step="0.5" value="${edit.letterSpacing}">
+
+          <div class="editor-label">줄 간격 (행간) <span class="val-readout" data-read="lineHeight">${edit.lineHeight}</span></div>
+          <input type="range" class="slider-input" data-slider="lineHeight" min="1.0" max="2.2" step="0.05" value="${edit.lineHeight}">
+
+          <div class="editor-label">영상 분위기 · 템포</div>
+          <div class="chip-group" data-kind="mood">
+            ${MOODS.map(m => `<button type="button" class="opt-chip ${edit.mood === m ? "selected" : ""}" data-val="${m}">${m}</button>`).join("")}
+          </div>
+        </div>
+
+        <div class="editor-label">✏️ 추가 수정 요청 메모</div>
+        <textarea class="text-input memo-input" data-field="memo" placeholder="예: 2번째 컷에서 '아랫배'만 빨간색으로 강조해 줘">${edit.memo || ""}</textarea>
+
+        <div class="actions-row">
+          <button type="button" class="btn primary" onclick="copyClipPreset('${c.id}')">📋 현재 자막·캡컷 스타일 복사</button>
+        </div>
+      </div>
+    `;
+    listEl.appendChild(card);
+    applyPreviewStyle(card, edit);
+  });
+}
+
+function getScenarioEdit(id, sc) {
+  try {
+    const raw = localStorage.getItem("shared_clip_sc_edit_" + id);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return {
+    thumbHook: sc.thumbHook || "",
+    hook: sc.hook || "",
+    cuts: (sc.cuts || []).map(c => ({ time: c.time, shot: c.shot, sub: c.sub })),
+    memo: ""
+  };
+}
+
+function saveScenarioEdit(id, data) {
+  localStorage.setItem("shared_clip_sc_edit_" + id, JSON.stringify(data));
+  localStorage.setItem("shared_clip_active_sc_id", id);
+}
+
+function renderScenarios() {
+  const list = getScenarios();
+  const el = document.getElementById("scenarioList");
+  el.innerHTML = "";
+  const selectedScId = localStorage.getItem("shared_clip_selected_sc_id") || "sc_review_gym";
+
+  list.forEach(sc => {
+    const isSelected = (sc.id === selectedScId);
+    const ed = getScenarioEdit(sc.id, sc);
+    const card = document.createElement("div");
+    card.className = "card " + (isSelected ? "is-selected-sc" : "");
+    card.dataset.scId = sc.id;
+    const typeLabel = sc.typeLabel || (sc.type === "info" ? "🏋️ 애드짐 전문 정보성 (트레이너 코칭)" : (sc.type === "event" ? "🎉 행사·이벤트 공지용 (센터 프로모션)" : "💬 회원 솔직 후기성 (네이버 클립)"));
+    card.innerHTML = `
+      <div class="sc-select-bar">
+        <button type="button" class="sc-check-btn ${isSelected ? "checked" : ""}" data-action="toggle-select" data-id="${sc.id}">
+          ${isSelected ? "✅ 현재 제작할 시나리오로 체크됨" : "☐ 이 시나리오로 제작하기 (체크)"}
+        </button>
+        ${isSelected ? '<span class="selected-pill">🎯 ACTIVE TARGET</span>' : '<span style="font-size:12px;color:var(--muted)">미선택</span>'}
+      </div>
+
+      <div class="badges">
+        <span class="badge ver">${sc.length}</span>
+        <span class="badge">${typeLabel}</span>
+      </div>
+      <h2 class="card-title">${sc.title}</h2>
+
+      <div class="editor-label">🖼️ 썸네일 표지 후킹 문구 (필수)</div>
+      <textarea class="text-input single sc-thumb-hook" data-scfield="thumbHook" placeholder="피드에서 1초 만에 누르게 만드는 짧은 제목">${ed.thumbHook || sc.thumbHook || ""}</textarea>
+
+      <div class="editor-label">🔥 영상 첫 3초 후킹 멘트 (직접 수정 가능)</div>
+      <textarea class="text-input single sc-hook" data-scfield="hook">${ed.hook}</textarea>
+
+      <div class="timeline">
+        <div class="timeline-head">🎥 컷별 촬영 구도 &amp; 자막 (눌러서 수정)</div>
+        ${(ed.cuts || []).map((c, idx) => `
+          <div class="scene-row" style="flex-direction:column;gap:6px;padding:8px 0;">
+            <span class="scene-time">${c.time}</span>
+            <input type="text" class="text-input single sc-cut-shot" data-idx="${idx}" data-cutkey="shot" value="${(c.shot || "").replace(/"/g, "&quot;")}" placeholder="촬영 구도">
+            <input type="text" class="text-input single sc-cut-sub" data-idx="${idx}" data-cutkey="sub" value="${(c.sub || "").replace(/"/g, "&quot;")}" placeholder="화면 자막">
+          </div>
+        `).join("")}
+      </div>
+
+      <div class="card-meta" style="margin-bottom:8px;">✂️ ${sc.capcutTip}</div>
+
+      <div class="editor-label">✏️ 시나리오 수정 요청 메모</div>
+      <textarea class="text-input sc-memo" data-scfield="memo" placeholder="예: 2번째 컷을 스쿼트 대신 레그프레스로 바꾸고, 말투를 좀 더 친근하게 고쳐줘">${ed.memo || ""}</textarea>
+
+      <div class="actions-row">
+        <button type="button" class="btn primary sc-revise-btn" data-action="sc-revise" data-id="${sc.id}">✨ 수정 내용 반영해서 다시 다듬어 줘</button>
+        <button type="button" class="btn primary sc-regen-btn" style="background:var(--surface-2);color:var(--text);border:1px solid var(--border);" data-action="sc-regen" data-id="${sc.id}">🔄 별로야, 다른 시나리오 새로 짜줘</button>
+        ${isSelected
+          ? `<button type="button" class="btn primary sc-shoot-btn" style="background:var(--accent);color:var(--accent-ink);border:none;" data-action="sc-shoot" data-id="${sc.id}">📋 [체크완료] 이 시나리오 전체 복사</button>`
+          : `<button type="button" class="btn primary" style="background:var(--surface-2);color:var(--text);border:1px solid var(--border);" data-action="toggle-select" data-id="${sc.id}">☑️ 이 시나리오로 제작 체크하기</button>`
+        }
+      </div>
+    `;
+    el.appendChild(card);
+  });
+}
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const t = btn.dataset.tab;
+    document.getElementById("tabClips").classList.toggle("hidden", t !== "clips");
+    document.getElementById("tabScenarios").classList.toggle("hidden", t !== "scenarios");
+  });
+});
+
+document.getElementById("filterBar").addEventListener("click", e => {
+  const btn = e.target.closest(".filter-btn");
+  if (!btn) return;
+  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  activeFilter = btn.dataset.filter;
+  renderClips();
+});
+
+const clipListEl = document.getElementById("clipList");
+
+clipListEl.addEventListener("click", e => {
+  const card = e.target.closest(".card");
+  if (!card) return;
+  const id = card.dataset.clipId;
+  const edit = getEditState(id);
+
+  const ccTab = e.target.closest(".cc-tab");
+  if (ccTab) {
+    const t = ccTab.dataset.cctab;
+    edit.ccTab = t;
+    saveEditState(id, edit);
+    card.querySelectorAll(".cc-tab").forEach(b => b.classList.toggle("active", b.dataset.cctab === t));
+    card.querySelectorAll(".cc-panel").forEach(p => p.classList.toggle("active", p.dataset.panel === t));
+    return;
+  }
+
+  const chip = e.target.closest(".opt-chip");
+  if (chip) {
+    const group = chip.closest(".chip-group");
+    const kind = group.dataset.kind;
+    edit[kind] = chip.dataset.val;
+    saveEditState(id, edit);
+    group.querySelectorAll(".opt-chip").forEach(b => b.classList.toggle("selected", b === chip));
+    applyPreviewStyle(card, edit);
+    return;
+  }
+
+  const sw = e.target.closest(".swatch");
+  if (sw) {
+    const row = sw.closest(".swatch-row");
+    const kind = row.dataset.swatch;
+    edit[kind] = sw.dataset.val;
+    saveEditState(id, edit);
+    row.querySelectorAll(".swatch").forEach(b => b.classList.toggle("selected", b === sw));
+    applyPreviewStyle(card, edit);
+    return;
+  }
+
+  const reqBtn = e.target.closest(".req-edit-btn, .send-file-btn");
+  if (reqBtn) {
+    localStorage.setItem("shared_clip_active_id", id);
+  }
+});
+
+clipListEl.addEventListener("input", e => {
+  const card = e.target.closest(".card");
+  if (!card) return;
+  const id = card.dataset.clipId;
+  const edit = getEditState(id);
+
+  const slider = e.target.closest(".slider-input");
+  if (slider) {
+    const key = slider.dataset.slider;
+    const val = parseFloat(slider.value);
+    edit[key] = val;
+    saveEditState(id, edit);
+    const readout = card.querySelector(`[data-read="${key}"]`);
+    if (readout) {
+      const unit = (key === "size" || key === "letterSpacing" || key === "strokeWidth") ? "px" : ((key === "bgAlpha" || key === "posY") ? "%" : "");
+      readout.textContent = val + unit;
+    }
+    applyPreviewStyle(card, edit);
+    return;
+  }
+
+  const capKey = e.target.dataset.capkey;
+  if (capKey) {
+    localStorage.setItem("shared_clip_" + capKey + "_" + id, e.target.value);
+    return;
+  }
+
+  const fieldEl = e.target.closest("[data-field]");
+  if (fieldEl) {
+    edit[fieldEl.dataset.field] = fieldEl.value;
+    saveEditState(id, edit);
+    if (fieldEl.dataset.field === "previewText" || fieldEl.dataset.field === "thumbHookText") {
+      applyPreviewStyle(card, edit);
+    }
+  }
+});
+
+clipListEl.addEventListener("change", e => {
+  const sel = e.target.closest(".status-select");
+  if (sel) {
+    localStorage.setItem("shared_clip_status_" + sel.dataset.id, sel.value);
+    renderClips();
+  }
+});
+
+const scListEl = document.getElementById("scenarioList");
+
+scListEl.addEventListener("input", e => {
+  const card = e.target.closest(".card");
+  if (!card) return;
+  const id = card.dataset.scId;
+  const sc = getScenarios().find(x => x.id === id);
+  if (!sc) return;
+  const ed = getScenarioEdit(id, sc);
+
+  const scField = e.target.dataset.scfield;
+  if (scField) {
+    ed[scField] = e.target.value;
+    saveScenarioEdit(id, ed);
+    return;
+  }
+
+  const cutKey = e.target.dataset.cutkey;
+  if (cutKey) {
+    const idx = parseInt(e.target.dataset.idx, 10);
+    if (ed.cuts && ed.cuts[idx]) {
+      ed.cuts[idx][cutKey] = e.target.value;
+      saveScenarioEdit(id, ed);
+    }
+  }
+});
+
+function saveScenarios(list) {
+  localStorage.setItem("shared_clip_scenarios", JSON.stringify(list));
+}
+
+function buildCustomScenario(type, len, topic) {
+  const cleanTopic = topic.trim();
+  const id = "sc_custom_" + Date.now();
+  const lenText = len === "short" ? "24초 · 숏폼" : (len === "mid" ? "38초 · 미들 팁" : (len === "long" ? "54초 · 풀루틴" : "30초 · 릴스"));
+
+  if (type === "info") {
+    return {
+      id,
+      type: "info",
+      typeLabel: "🏋️ 애드짐 전문 정보성 (릴스 팁)",
+      title: `${cleanTopic} 핵심 1초 교정`,
+      length: lenText,
+      thumbHook: `${cleanTopic} 할 때 제발 이러지 마세요 ❌`,
+      hook: `${cleanTopic} 하는데 자극은 안 오고 힘만 든다? 딱 1가지만 바꿔보세요.`,
+      cuts: [
+        { time: "0:00~0:05", shot: `${cleanTopic} 잘못된 자세 클로즈업 (빨간 X)`, sub: "헬스장 가면 열에 아홉은 다 이렇게 하시거든요 ㅠㅠ" },
+        { time: "0:05~0:15", shot: "트레이너가 바른 자세 짚어주는 컷 (초록 O)", sub: `${cleanTopic} 시작 전에 어깨부터 툭 떨구고 중심 잡기!` },
+        { time: "0:15~0:24", shot: "핵심 포인트 줌인 컷", sub: "힘으로만 밀지 말고 호흡 뱉으면서 천천히 자극 느끼기!" },
+        { time: "0:24~0:30", shot: "트레이너 엄지척 마무리 컷", sub: "오늘 운동할 때 바로 써먹어보세요! 까먹기 전에 저장 꾹 💪" }
+      ],
+      capcutTip: "캡컷 팁: 2컷 줌인 효과음, 핵심 포인트는 볼트라임 강조"
+    };
+  } else if (type === "event") {
+    return {
+      id,
+      type: "event",
+      typeLabel: "🎉 행사·이벤트 공지용 (릴스 특가)",
+      title: `${cleanTopic} 놓치면 손해인 이유`,
+      length: lenText,
+      thumbHook: `${cleanTopic} 선착순 마감 주의 🔥`,
+      hook: `지행동에서 ${cleanTopic} 찾고 계셨다면? 지금 바로 확인하세요!`,
+      cuts: [
+        { time: "0:00~0:05", shot: "애드짐 센터 조명 켜지며 빠른 줌인", sub: `솔직히 ${cleanTopic} 이 조건이면 안 할 이유 없음 ㅋㅋ` },
+        { time: "0:05~0:15", shot: "회원들이 활기차게 운동하는 컷 2~3장 교차", sub: "시설 쾌적하고 기구 웨이팅 없어서 만족도 200%!" },
+        { time: "0:15~0:23", shot: "당근/네이버 예약창 쓱 보여주는 컷", sub: "선착순 마감이라 고민하는 사이에 자리 다 나갑니다 ㅠㅠ" },
+        { time: "0:23~0:30", shot: "센터 로고 + 하단 손가락 가리키기", sub: "지금 바로 프로필 링크나 당근에서 먼저 자리 잡으세요 👇" }
+      ],
+      capcutTip: "캡컷 팁: 빠른 비트 전환, 혜택/가격 숫자는 크게 강조"
+    };
+  } else {
+    return {
+      id,
+      type: "review",
+      typeLabel: "💬 회원 솔직 후기성 (인스타·클립)",
+      title: `${cleanTopic} 솔직 후기 썰`,
+      length: lenText,
+      thumbHook: `${cleanTopic} 직접 해본 솔직 썰 🙋‍♀️`,
+      hook: `솔직히 ${cleanTopic} 반신반의하면서 시작했는데, 요즘 여기 정착한 썰 풉니다 ㅋㅋ`,
+      cuts: [
+        { time: "0:00~0:05", shot: "1인칭 POV 헬스장 입구 들어가는 컷", sub: `처음엔 ${cleanTopic} 괜찮을까 싶어서 엄청 망설였거든요?` },
+        { time: "0:05~0:15", shot: "넓은 머신존 훑으며 운동하는 컷", sub: "근데 막상 와보니까 쾌적하고 눈치 1도 안 보여서 편함!" },
+        { time: "0:15~0:23", shot: "쌤이 자세 슬쩍 봐주거나 땀 닦는 컷", sub: "쌤들도 친절하게 툭 봐주시니까 시간 가는 줄 모름 ㅋㅋ" },
+        { time: "0:23~0:30", shot: "거울 셀카 찰칵 + 퇴근 컷", sub: `${cleanTopic} 고민 중이면 일단 와보세요... 네이버 저장 필수!` }
+      ],
+      capcutTip: "캡컷 팁: 1인칭 브이로그 템포, 팝·셔터 효과음, 감성 자막"
+    };
+  }
+}
+
+function swapScenarioInstant(scId) {
+  const list = getScenarios();
+  const idx = list.findIndex(x => x.id === scId);
+  if (idx === -1) return;
+  const current = list[idx];
+
+  let pool = SCENARIO_POOL.filter(p => p.type === current.type && p.title !== current.title);
+  if (pool.length === 0) {
+    pool = SCENARIO_POOL.filter(p => p.title !== current.title);
+  }
+  const cursorKey = "shared_clip_swap_idx_" + current.type;
+  const cursor = parseInt(localStorage.getItem(cursorKey) || "0", 10);
+  const picked = pool[cursor % pool.length];
+  localStorage.setItem(cursorKey, String((cursor + 1) % pool.length));
+
+  const newSc = {
+    ...picked,
+    id: scId
+  };
+  list[idx] = newSc;
+  localStorage.removeItem("shared_clip_sc_edit_" + scId);
+  saveScenarios(list);
+  renderScenarios();
+  renderClips();
+  showToast("새 시나리오로 바로 바꿨어요!");
+}
+
+function generateTopScenarioInstant(type, len, topic) {
+  const list = getScenarios();
+  let newSc;
+  if (topic && topic.trim()) {
+    newSc = buildCustomScenario(type, len, topic);
+  } else {
+    let pool = SCENARIO_POOL.filter(p => p.type === type);
+    if (len !== "auto") {
+      const lenFiltered = pool.filter(p => p.lenGroup === len);
+      if (lenFiltered.length > 0) pool = lenFiltered;
+    }
+    const topTitle = list[0] ? list[0].title : "";
+    const diffPool = pool.filter(p => p.title !== topTitle);
+    const finalPool = diffPool.length > 0 ? diffPool : pool;
+
+    const cursorKey = "shared_clip_gen_idx_" + type + "_" + len;
+    const cursor = parseInt(localStorage.getItem(cursorKey) || "0", 10);
+    const picked = finalPool[cursor % finalPool.length];
+    localStorage.setItem(cursorKey, String((cursor + 1) % finalPool.length));
+
+    newSc = {
+      ...picked,
+      id: "sc_gen_" + Date.now()
+    };
+  }
+
+  const nextList = [newSc, ...list.slice(0, 5)];
+  saveScenarios(nextList);
+  localStorage.setItem("shared_clip_selected_sc_id", newSc.id);
+  renderScenarios();
+  renderClips();
+  showToast("새 시나리오를 바로 만들었어요!");
+}
+
+scListEl.addEventListener("click", e => {
+  const actionBtn = e.target.closest("[data-action]");
+  if (actionBtn) {
+    const act = actionBtn.dataset.action;
+    const scId = actionBtn.dataset.id;
+    if (act === "toggle-select") {
+      localStorage.setItem("shared_clip_selected_sc_id", scId);
+      renderScenarios();
+      renderClips();
+      showToast("제작할 시나리오로 체크했어요!");
+      return;
+    }
+    if (act === "sc-regen") {
+      swapScenarioInstant(scId);
+      return;
+    }
+    if (act === "sc-revise") {
+      localStorage.setItem("shared_clip_active_sc_id", scId);
+      showToast("수정한 시나리오 내용을 저장했어요!");
+      return;
+    }
+    if (act === "sc-shoot") {
+      localStorage.setItem("shared_clip_active_sc_id", scId);
+      copyActiveScenario();
+      return;
+    }
+  }
+});
+
+document.getElementById("scCustomBtn").addEventListener("click", () => {
+  const topic = document.getElementById("topicInput").value;
+  generateTopScenarioInstant(activeScType, activeScLen, topic);
+});
+
+document.getElementById("scAutoBtn").addEventListener("click", () => {
+  generateTopScenarioInstant(activeScType, activeScLen, "");
+});
+
+let activeScType = localStorage.getItem("shared_clip_sc_type") || "review";
+let activeScLen = localStorage.getItem("shared_clip_sc_len") || "auto";
+
+function getLenLabel(l) {
+  if (l === "short") return "20~30초 임팩트 숏폼";
+  if (l === "mid") return "35~45초 디테일 팁";
+  if (l === "long") return "50초~1분 풀루틴";
+  return "20초~1분 사이 매번 다르게";
+}
+
+function updateScTypeUI() {
+  document.querySelectorAll("#scTypeSelector .opt-chip").forEach(b => {
+    b.classList.toggle("selected", b.dataset.sctype === activeScType);
+  });
+  document.querySelectorAll("#scLenSelector .opt-chip").forEach(b => {
+    b.classList.toggle("selected", b.dataset.sclen === activeScLen);
+  });
+
+  const badgesEl = document.getElementById("scBadges");
+  const titleEl = document.getElementById("scTitle");
+  const metaEl = document.getElementById("scMeta");
+  const topicLabelEl = document.getElementById("scTopicLabel");
+  const topicInputEl = document.getElementById("topicInput");
+  const customBtn = document.getElementById("scCustomBtn");
+  const autoBtn = document.getElementById("scAutoBtn");
+  if (!badgesEl || !titleEl) return;
+
+  const lenTxt = getLenLabel(activeScLen);
+
+  if (activeScType === "review") {
+    badgesEl.innerHTML = `<span class="badge ver">네이버 클립 찐후기</span><span class="badge">1인칭 회원 시선 · ${lenTxt}</span>`;
+    titleEl.textContent = "네이버 클립 회원 후기성 대본 기획";
+    metaEl.textContent = `광고 티를 싹 빼고, 회원이 직접 다녀온 솔직한 말투("솔직히 ~했는데...")로 ${lenTxt} 분량에 맞춰 짜드려요.`;
+    topicLabelEl.textContent = "💡 원하는 후기 주제 · 상황 (비워둬도 OK)";
+    topicInputEl.placeholder = "예: 덤벨존 눈치 보여서 런닝머신만 타다 정착한 썰 / 5,500원 스피닝 일일권 솔직 체험";
+    customBtn.textContent = `✍️ [후기성 · ${lenTxt}] 시나리오 짜줘`;
+    autoBtn.textContent = `🎲 [후기성 · ${lenTxt}] 알아서 짜줘`;
+  } else if (activeScType === "info") {
+    badgesEl.innerHTML = `<span class="badge ver">애드짐 공식 정보성</span><span class="badge">트레이너 코칭 · ${lenTxt}</span>`;
+    titleEl.textContent = "애드짐 전문 정보성 꿀팁 기획";
+    metaEl.textContent = `애드짐 트레이너·코치 입장에서 전문성을 보여주는 티칭 대본을 ${lenTxt} 분량에 맞춰 알차게 구성해 드려요.`;
+    topicLabelEl.textContent = "💡 원하는 운동 정보 · 기구 · 부위 (비워둬도 OK)";
+    topicInputEl.placeholder = "예: 랫풀다운 당길 때 등 자극 100% 느끼는 법 / 런닝머신 경사도 3 세팅법 / 헬스 초보 3분 스트레칭";
+    customBtn.textContent = `✍️ [애드짐 정보성 · ${lenTxt}] 시나리오 짜줘`;
+    autoBtn.textContent = `🎲 [애드짐 정보성 · ${lenTxt}] 알아서 짜줘`;
+  } else {
+    badgesEl.innerHTML = `<span class="badge ver">행사·이벤트 공지용</span><span class="badge">혜택·기간·예약 유도 · ${lenTxt}</span>`;
+    titleEl.textContent = "애드짐 행사·이벤트 공지 대본 기획";
+    metaEl.textContent = `첫 3초에 핵심 가격/혜택을 꽂고, 예약/방문 행동(CTA)까지 깔끔하게 이끄는 공지 대본을 ${lenTxt} 분량으로 짜드려요.`;
+    topicLabelEl.textContent = "💡 행사 · 프로모션 내용 (혜택/가격/기간 등, 비워둬도 OK)";
+    topicInputEl.placeholder = "예: 12월 연말 4개월 패키지 특가 / 수험생·직장인 타임 할인 / 지인 동반 등록 이벤트";
+    customBtn.textContent = `✍️ [행사·이벤트 · ${lenTxt}] 공지 대본 짜줘`;
+    autoBtn.textContent = `🎲 [행사·이벤트 · ${lenTxt}] 알아서 짜줘`;
+  }
+}
+
+document.getElementById("scTypeSelector").addEventListener("click", e => {
+  const chip = e.target.closest(".opt-chip");
+  if (!chip) return;
+  activeScType = chip.dataset.sctype;
+  localStorage.setItem("shared_clip_sc_type", activeScType);
+  updateScTypeUI();
+});
+
+document.getElementById("scLenSelector").addEventListener("click", e => {
+  const chip = e.target.closest(".opt-chip");
+  if (!chip) return;
+  activeScLen = chip.dataset.sclen;
+  localStorage.setItem("shared_clip_sc_len", activeScLen);
+  updateScTypeUI();
+});
+
+const topicEl = document.getElementById("topicInput");
+topicEl.value = localStorage.getItem("shared_clip_topic_draft") || "";
+topicEl.addEventListener("input", () => {
+  localStorage.setItem("shared_clip_topic_draft", topicEl.value);
+});
+
+renderClips();
+renderScenarios();
+updateScTypeUI();
+</script>
+
+<script>
+function copyTextSafe(text, okMsg) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => fallbackCopy(text, okMsg));
+  } else {
+    fallbackCopy(text, okMsg);
+  }
+}
+function fallbackCopy(text, okMsg) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); showToast(okMsg); } catch(e) { showToast("복사창에서 직접 복사해 주세요"); }
+  document.body.removeChild(ta);
+}
+function copyActiveScenario() {
+  const sc = (typeof getSelectedScenario === "function" ? getSelectedScenario() : null);
+  if (!sc) { showToast("먼저 시나리오를 선택해 주세요!"); return; }
+  const lines = [
+    `[${sc.title}] (${sc.length})`,
+    `🖼️ 썸네일: ${sc.thumbHook || ""}`,
+    `🎬 3초 후킹: ${sc.hook || ""}`,
+    "",
+    ...(sc.cuts || []).map((c, i) => `${i+1}. [${c.time}] ${c.shot}\n   자막: ${c.sub}`),
+    "",
+    `💡 ${sc.capcutTip || ""}`
+  ].join("\n");
+  copyTextSafe(lines, "체크한 시나리오가 복사됐어요!");
+}
+function copyClipPreset(id) {
+  const s = (typeof getEditState === "function" ? getEditState(id) : null);
+  if (!s) return;
+  const txt = `[캡컷 자막 프리셋]\n글꼴: ${s.font} / 크기: ${s.size}px / 위치Y: ${s.posY}%\n글자색: ${s.color} / 배경: ${s.bgStyle} (${s.bgAlpha}%)\n테두리·그림자: ${s.stroke} (${s.strokeColor}, ${s.strokeWidth}px)\n자막 예시: ${s.previewText || ""}\n메모: ${s.memo || ""}`;
+  copyTextSafe(txt, "자막·캡컷 스타일이 복사됐어요!");
+}
+</script>
+</body>
+</html>
