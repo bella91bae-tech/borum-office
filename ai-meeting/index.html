@@ -196,20 +196,22 @@ function toggleM(id) {
   renderRoster();
 }
 
-async function callGroq(apiKey, prompt, role) {
+async function callGroq(apiKey, prompt, role, idx) {
+  const model = (idx % 2 === 0) ? "llama-3.3-70b-versatile" : "llama-3.1-8b-instant";
   const r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
     method: "POST",
     headers: { "Content-Type": "application/json", "Authorization": "Bearer " + apiKey },
     body: JSON.stringify({
-      model: "llama-3.3-70b-versatile",
+      model,
       messages: [
         { role: "system", content: `너는 '${role}' 담당 AI다. 한국어로 핵심만 2~3줄로 실전 조언하라.` },
         { role: "user", content: prompt }
       ],
-      max_tokens: 220
+      max_tokens: 200
     })
   });
   const d = await r.json();
+  if (d.error) return `⚠️ 오류(${d.error.code || r.status}): ${d.error.message}`;
   return d.choices?.[0]?.message?.content || "응답을 받지 못했습니다.";
 }
 
@@ -220,6 +222,7 @@ async function callGemini(apiKey, prompt, role) {
     body: JSON.stringify({ contents: [{ parts: [{ text: `역할: ${role}. 한국어로 2~3줄 실전 조언:\n${prompt}` }] }] })
   });
   const d = await r.json();
+  if (d.error) return `⚠️ 오류(${d.error.code || r.status}): ${d.error.message}`;
   return d.candidates?.[0]?.content?.parts?.[0]?.text || "응답을 받지 못했습니다.";
 }
 
@@ -256,17 +259,32 @@ async function runMeeting() {
   document.getElementById("summaryArea").innerHTML = `<div class="summary-box"><strong>🧠 회의 진행 중...</strong><div style="font-size:12px;color:var(--muted);margin-top:4px;">${active.length}명의 AI가 동시에 의견을 내고 있어요.</div></div>`;
   document.getElementById("msgGrid").innerHTML = "";
 
-  const results = await Promise.all(active.map(async (m, i) => {
+  const results = [];
+  for (let i = 0; i < active.length; i++) {
+    const m = active[i];
     let text = "";
     try {
-      if (keys.groq && (i % 2 === 0 || !keys.gemini)) text = await callGroq(keys.groq, q, m.role);
-      else if (keys.gemini) text = await callGemini(keys.gemini, q, m.role);
-      else text = demoReply(m, q) + "\n(※ 데모 모드 · 🔑 API 키 입력 시 실시간 LLM 응답)";
+      if (keys.groq && (i % 2 === 0 || !keys.gemini)) {
+        text = await callGroq(keys.groq, q, m.role, i);
+      } else if (keys.gemini) {
+        text = await callGemini(keys.gemini, q, m.role);
+      } else {
+        text = demoReply(m, q) + "\n(※ 데모 모드 · 🔑 API 키 입력 시 실시간 LLM 응답)";
+      }
     } catch (e) {
-      text = demoReply(m, q) + "\n(API 연결 오류로 데모 응답 전환)";
+      text = "⚠️ 네트워크/CORS 오류: " + (e && e.message ? e.message : "요청 실패");
     }
-    return { m, text };
-  }));
+    results.push({ m, text });
+    document.getElementById("msgGrid").innerHTML = results.map(r => `
+      <div class="ai-msg">
+        <div class="ai-msg-hd"><span>${r.m.ico} ${r.m.name}</span><span style="font-size:10px;color:var(--muted);">${r.m.engine}</span></div>
+        <div class="ai-msg-body">${r.text.replace(/</g, "&lt;")}</div>
+      </div>
+    `).join("");
+    if ((keys.groq || keys.gemini) && i < active.length - 1) {
+      await new Promise(res => setTimeout(res, 350));
+    }
+  }
 
   document.getElementById("msgGrid").innerHTML = results.map(r => `
     <div class="ai-msg">
