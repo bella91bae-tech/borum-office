@@ -204,9 +204,12 @@ async function getGroqModels(apiKey) {
       headers: { "Authorization": "Bearer " + apiKey }
     });
     const d = await r.json();
-    const list = (d.data || [])
+    const all = (d.data || [])
       .map(x => x.id)
-      .filter(id => !/whisper|guard|tts|safeguard|orpheus|playai/i.test(id));
+      .filter(id => !/whisper|guard|tts|safeguard|orpheus|playai|8b-instant/i.test(id));
+    // 한국어 품질이 좋은 모델 우선 정렬
+    const pref = all.filter(id => /qwen|llama-4-maverick|llama-3\.3|gpt-oss-120b|deepseek/i.test(id));
+    const list = pref.length ? pref : all;
     if (list.length) cachedGroqModels = list;
   } catch (e) {}
   return cachedGroqModels || ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "meta-llama/llama-4-scout-17b-16e-instruct", "qwen/qwen3-32b"];
@@ -221,10 +224,10 @@ async function callGroq(apiKey, prompt, role, idx) {
     body: JSON.stringify({
       model,
       messages: [
-        { role: "system", content: `너는 '${role}' 담당 AI다. 한국어로 핵심만 2~3줄로 실전 조언하라.` },
+        { role: "system", content: `너는 한국 헬스장·비즈니스 마케팅 전문가('${role}')다. 반드시 자연스러운 한국어로만, 횡설수설 없이 핵심만 2~3줄로 실전 조언하라.` },
         { role: "user", content: prompt }
       ],
-      max_tokens: 200
+      max_tokens: 700
     })
   });
   const d = await r.json();
