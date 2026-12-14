@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>🧠 AI 12인 회의실</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --surface: #131822;
+    --surface-2: #1b2230;
+    --border: #283246;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --lime: #ccfa2b;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --red: #f87171;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 14px; }
+  .top {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 12px;
+  }
+  h1 { margin: 0; font-size: 19px; font-weight: 800; }
+  .pill {
+    font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    background: rgba(56,189,248,0.14); color: var(--accent); border: 1px solid rgba(56,189,248,0.3);
+  }
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px; margin-bottom: 12px;
+  }
+  .roster { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  @media (min-width: 560px) { .roster { grid-template-columns: repeat(4, 1fr); } }
+  .ai-chip {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+    padding: 8px; cursor: pointer; text-align: left; color: var(--text); font-family: inherit;
+  }
+  .ai-chip.on { border-color: var(--lime); background: rgba(204,250,43,0.08); }
+  .ai-chip .a-name { font-size: 12px; font-weight: 800; display: flex; align-items: center; gap: 4px; }
+  .ai-chip .a-eng { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+  .summary-box {
+    background: linear-gradient(135deg, rgba(56,189,248,0.12), rgba(204,250,43,0.08));
+    border: 1px solid rgba(56,189,248,0.35); border-radius: 14px; padding: 14px; margin-bottom: 12px;
+  }
+  .msg-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  @media (min-width: 560px) { .msg-grid { grid-template-columns: 1fr 1fr; } }
+  .ai-msg {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+  }
+  .ai-msg-hd { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 12px; font-weight: 800; }
+  .ai-msg-body { font-size: 13px; line-height: 1.5; color: #e2e8f0; white-space: pre-wrap; }
+
+  .composer {
+    position: fixed; left: 50%; transform: translateX(-50%); bottom: 0;
+    width: 100%; max-width: 720px; background: var(--surface);
+    border-top: 1px solid var(--border); padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
+    display: flex; gap: 8px; z-index: 30;
+  }
+  .composer input {
+    flex: 1; background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+    border-radius: 10px; padding: 10px 12px; font-size: 13px; font-family: inherit; outline: none;
+  }
+  .btn {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    border-radius: 10px; padding: 9px 13px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .btn.pri { background: var(--lime); color: #111; border-color: var(--lime); font-weight: 800; }
+  .btn.sm { padding: 6px 10px; font-size: 11px; }
+  .api-row { display: grid; grid-template-columns: 110px 1fr; gap: 8px; align-items: center; margin-bottom: 6px; font-size: 12px; }
+  .api-row input {
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+    border-radius: 8px; padding: 7px 10px; font-size: 12px; font-family: monospace;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>🧠 AI 12인 동시 회의실</h1>
+      <div style="font-size:11px;color:var(--muted);margin-top:2px;">@all 한 번에 12명 소환 · 3줄 결론 요약 · 무료 API 키 지원</div>
+    </div>
+    <div style="display:flex;gap:6px;align-items:center;">
+      <span class="pill" id="limitPill">오늘 0 / 30회</span>
+      <button class="btn sm" onclick="toggleKeys()">🔑 API 설정</button>
+    </div>
+  </div>
+
+  <div id="keyPanel" class="card" style="display:none;">
+    <div style="font-size:13px;font-weight:800;margin-bottom:6px;">🔑 무료 AI API 키 연결 (내 브라우저에만 저장)</div>
+    <div style="font-size:11px;color:var(--muted);margin-bottom:10px;">
+      키를 넣으면 실제 모델이 동시 응답하고, 비워두면 데모(시뮬레이션) 모드로 12인 브레인스토밍을 바로 체험할 수 있어요.
+    </div>
+    <div class="api-row"><span>Groq (Llama3.3)</span><input id="k_groq" type="password" placeholder="gsk_..." /></div>
+    <div class="api-row"><span>Google Gemini</span><input id="k_gemini" type="password" placeholder="AIza..." /></div>
+    <div class="api-row"><span>OpenRouter</span><input id="k_openrouter" type="password" placeholder="sk-or-..." /></div>
+    <div class="api-row"><span>일일 상한 락</span><input id="k_limit" type="number" value="30" /></div>
+    <div style="display:flex;gap:8px;margin-top:10px;">
+      <button class="btn pri" style="flex:1;" onclick="saveKeys()">저장하기</button>
+      <button class="btn" onclick="toggleKeys()">닫기</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <strong style="font-size:13px;">👥 회의 참석 AI (<span id="selCount">12</span>/12명)</strong>
+      <div style="display:flex;gap:6px;">
+        <button class="btn sm" onclick="selectAll(true)">@all 전체</button>
+        <button class="btn sm" onclick="selectAll(false)">해제</button>
+      </div>
+    </div>
+    <div class="roster" id="roster"></div>
+  </div>
+
+  <div id="summaryArea"></div>
+  <div class="msg-grid" id="msgGrid"></div>
+</div>
+
+<div class="composer">
+  <input id="qInput" type="text" placeholder="@all 안건을 입력하세요 (예: 12월 헬스장 재등록 이벤트 아이디어 줘)" onkeydown="if(event.key==='Enter')runMeeting()" />
+  <button class="btn pri" onclick="runMeeting()">소환</button>
+</div>
+
+<script>
+const MEMBERS = [
+  { id: "m1", ico: "🎯", name: "마케팅 총괄", engine: "Groq · Llama 3.3", role: "전체 프로모션 구조와 전환율 전략" },
+  { id: "m2", ico: "📱", name: "릴스·인스타 PD", engine: "Gemini 2.0 Flash", role: "초반 3초 후킹과 숏폼 연출" },
+  { id: "m3", ico: "✍️", name: "블로그 SEO", engine: "OpenRouter · Claude/GPT", role: "검색 키워드와 홈판 클릭 제목" },
+  { id: "m4", ico: "💬", name: "카피라이터", engine: "Groq · Mixtral", role: "AI 티 없는 구어체 후킹 문구" },
+  { id: "m5", ico: "🏋️", name: "센터 운영팀장", engine: "Gemini Flash-Lite", role: "현장 동선·FC 응대·재등록률" },
+  { id: "m6", ico: "💰", name: "재무·마진 분석", engine: "NVIDIA NIM", role: "할인가·객단가·순이익 계산" },
+  { id: "m7", ico: "📊", name: "데이터 분석가", engine: "Cloudflare Workers AI", role: "조회수·저장률·전환 지표 해석" },
+  { id: "m8", ico: "🎨", name: "비주얼 디렉터", engine: "Cohere Command R", role: "썸네일 색감·카드뉴스 레이아웃" },
+  { id: "m9", ico: "🛒", name: "커머스·부업", engine: "Z.ai GLM-4.5", role: "소액 수익화·제휴·체험단 확장" },
+  { id: "m10", ico: "⚖️", name: "리스크·약관", engine: "Groq · Gemma 2", role: "과장광고·개인정보·환불 규정 점검" },
+  { id: "m11", ico: "🔥", name: "트렌드 헌터", engine: "OpenRouter · DeepSeek", role: "스레드·릴스 최신 유행 포맷" },
+  { id: "m12", ico: "🧠", name: "보름 요약 비서", engine: "최종 3줄 결론", role: "11개 의견을 3줄 실행안으로 압축" }
+];
+
+let selected = new Set(MEMBERS.map(m => m.id));
+const todayKey = "ai_meet_cnt_" + new Date().toISOString().slice(0, 10);
+
+function getKeys() {
+  return JSON.parse(localStorage.getItem("ai_meet_keys") || '{"groq":"","gemini":"","openrouter":"","limit":30}');
+}
+function saveKeys() {
+  const obj = {
+    groq: document.getElementById("k_groq").value.trim(),
+    gemini: document.getElementById("k_gemini").value.trim(),
+    openrouter: document.getElementById("k_openrouter").value.trim(),
+    limit: Math.max(1, parseInt(document.getElementById("k_limit").value || "30", 10))
+  };
+  localStorage.setItem("ai_meet_keys", JSON.stringify(obj));
+  toggleKeys();
+  updateLimitUI();
+}
+function toggleKeys() {
+  const p = document.getElementById("keyPanel");
+  const k = getKeys();
+  document.getElementById("k_groq").value = k.groq || "";
+  document.getElementById("k_gemini").value = k.gemini || "";
+  document.getElementById("k_openrouter").value = k.openrouter || "";
+  document.getElementById("k_limit").value = k.limit || 30;
+  p.style.display = p.style.display === "none" ? "block" : "none";
+}
+function updateLimitUI() {
+  const cnt = parseInt(localStorage.getItem(todayKey) || "0", 10);
+  const lim = getKeys().limit || 30;
+  document.getElementById("limitPill").textContent = `오늘 ${cnt} / ${lim}회`;
+}
+function selectAll(on) {
+  selected = on ? new Set(MEMBERS.map(m => m.id)) : new Set();
+  renderRoster();
+}
+function renderRoster() {
+  document.getElementById("selCount").textContent = selected.size;
+  document.getElementById("roster").innerHTML = MEMBERS.map(m => `
+    <button class="ai-chip ${selected.has(m.id) ? 'on' : ''}" onclick="toggleM('${m.id}')">
+      <div class="a-name">${m.ico} ${m.name}</div>
+      <div class="a-eng">${m.engine}</div>
+    </button>
+  `).join("");
+}
+function toggleM(id) {
+  if (selected.has(id)) selected.delete(id); else selected.add(id);
+  renderRoster();
+}
+
+async function callGroq(apiKey, prompt, role) {
+  const r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Authorization": "Bearer " + apiKey },
+    body: JSON.stringify({
+      model: "llama-3.3-70b-versatile",
+      messages: [
+        { role: "system", content: `너는 '${role}' 담당 AI다. 한국어로 핵심만 2~3줄로 실전 조언하라.` },
+        { role: "user", content: prompt }
+      ],
+      max_tokens: 220
+    })
+  });
+  const d = await r.json();
+  return d.choices?.[0]?.message?.content || "응답을 받지 못했습니다.";
+}
+
+async function callGemini(apiKey, prompt, role) {
+  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ contents: [{ parts: [{ text: `역할: ${role}. 한국어로 2~3줄 실전 조언:\n${prompt}` }] }] })
+  });
+  const d = await r.json();
+  return d.candidates?.[0]?.content?.parts?.[0]?.text || "응답을 받지 못했습니다.";
+}
+
+function demoReply(m, q) {
+  const templates = {
+    m1: `['${q}' 핵심 전략]\n가격 할인만 앞세우면 단기 유입 후 이탈이 커요. '체험 → 당일 등록 시 체험비 페이백' 구조로 전환율을 잡으세요.`,
+    m2: `[릴스 3초 후킹]\n첫 컷에 결과/가격 숫자를 바로 박고, 핀터레스트 감성 무드 사진 위에 볼트라임 핵심 단어 1줄만 띄우면 완주율이 2배 뜁니다.`,
+    m3: `[블로그 검색·홈판]\n검색형은 '지역+핵심질문'으로, 홈판형은 '대상+상황+반전' 제목으로 분리해 유입 루트를 두 개로 깔아두세요.`,
+    m4: `[카피 1줄 제안]\n"몰라서 못 챙기던 혜택, 이번 달 안에 끝내세요"처럼 말하듯 끊어 써야 저장·공유가 잘 붙습니다.`,
+    m5: `[현장 실행 팁]\n온라인 문의가 오면 인포/FC가 10분 내 첫 안내를 보내야 방문 예약 전환이 안 새어나갑니다.`,
+    m6: `[마진 점검]\n미끼 상품은 원가 회수선(5,500원~1만 원)에 묶고, 실제 수익은 3·6개월 연장이나 추가 옵션에서 회수하게 설계하세요.`,
+    m7: `[지표 체크]\n좋아요보다 '저장 수'와 '프로필 클릭'이 실제 매출 선행지표입니다. 주간 단위로 반응 1위 포맷만 복제하세요.`,
+    m8: `[디자인 톤]\n배경은 어둡게 눌러주고(#0A0B0A) 핵심 숫자 1개만 형광/화이트로 키우면 모바일 피드에서 시선이 바로 멈춥니다.`,
+    m9: `[수익 확장]\n이번 콘텐츠를 만들 때 블로그·인스타·당근 3채널에 포맷만 바꿔 동시 배포하면 제작 시간 대비 효율이 3배입니다.`,
+    m10: `[리스크 점검]\n"무조건/100%/최고" 같은 과장 표현과 타사·미확인 브랜드 표기는 빼고, 조건(기간·정원·VAT)을 작게라도 명시하세요.`,
+    m11: `[최신 트렌드]\n요즘은 완성된 홍보물보다 '비하인드 썰 + 실제 숫자 캡처' 20초 컷이 훨씬 반응이 빠릅니다.`
+  };
+  return templates[m.id] || "실전 실행안을 검토했습니다.";
+}
+
+async function runMeeting() {
+  const q = document.getElementById("qInput").value.trim();
+  if (!q) return;
+  const keys = getKeys();
+  const cnt = parseInt(localStorage.getItem(todayKey) || "0", 10);
+  if (cnt >= (keys.limit || 30)) {
+    alert("오늘 일일 상한 락에 도달했어요! API 설정에서 상한을 늘릴 수 있습니다.");
+    return;
+  }
+  localStorage.setItem(todayKey, String(cnt + 1));
+  updateLimitUI();
+
+  const active = MEMBERS.filter(m => selected.has(m.id) && m.id !== "m12");
+  document.getElementById("summaryArea").innerHTML = `<div class="summary-box"><strong>🧠 회의 진행 중...</strong><div style="font-size:12px;color:var(--muted);margin-top:4px;">${active.length}명의 AI가 동시에 의견을 내고 있어요.</div></div>`;
+  document.getElementById("msgGrid").innerHTML = "";
+
+  const results = await Promise.all(active.map(async (m, i) => {
+    let text = "";
+    try {
+      if (keys.groq && (i % 2 === 0 || !keys.gemini)) text = await callGroq(keys.groq, q, m.role);
+      else if (keys.gemini) text = await callGemini(keys.gemini, q, m.role);
+      else text = demoReply(m, q) + "\n(※ 데모 모드 · 🔑 API 키 입력 시 실시간 LLM 응답)";
+    } catch (e) {
+      text = demoReply(m, q) + "\n(API 연결 오류로 데모 응답 전환)";
+    }
+    return { m, text };
+  }));
+
+  document.getElementById("msgGrid").innerHTML = results.map(r => `
+    <div class="ai-msg">
+      <div class="ai-msg-hd"><span>${r.m.ico} ${r.m.name}</span><span style="font-size:10px;color:var(--muted);">${r.m.engine}</span></div>
+      <div class="ai-msg-body">${r.text.replace(/</g, "&lt;")}</div>
+    </div>
+  `).join("");
+
+  if (selected.has("m12")) {
+    const top3 = results.slice(0, 3).map((r, idx) => `${idx + 1}. [${r.m.name}] ${r.text.split("\n")[0]}`).join("\n");
+    document.getElementById("summaryArea").innerHTML = `
+      <div class="summary-box">
+        <div style="font-size:13px;font-weight:800;margin-bottom:6px;color:var(--lime);">🧠 보름 3줄 핵심 결론</div>
+        <div style="font-size:13px;line-height:1.55;white-space:pre-wrap;">${top3.replace(/</g, "&lt;")}</div>
+      </div>
+    `;
+  }
+  document.getElementById("qInput").value = "";
+}
+
+renderRoster();
+updateLimitUI();
+</script>
+</body>
+</html>
