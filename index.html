@@ -536,20 +536,20 @@
         <div class="brand-badge">보</div>
         <div class="brand-name">보름 비서실</div>
       </div>
-      <div class="date-pill" id="today-pill">12월 15일 화요일</div>
+      <div class="date-pill" id="today-pill">12월 16일 수요일</div>
     </header>
 
     <section class="hero">
       <div class="day-tag">
         <span class="day-dot"></span>
-        <span>TUESDAY · 12 / 15</span>
+        <span>WEDNESDAY · 12 / 16</span>
       </div>
       <h1 class="hero-title">해인 님, 오늘도<br />제가 챙겨둘게요</h1>
-      <p class="hero-sub">블로그 25편, 다가오는 알림 11건, 체험단·운영 6건을 한 장에 모았어요.</p>
+      <p class="hero-sub">블로그 27편, 다가오는 알림 13건, 체험단·운영 6건을 한 장에 모았어요.</p>
 
       <div class="hero-chips">
-        <div class="hero-chip" onclick="jumpToSection('sec-alarm')">🔥 매일 09:00 블로그 소재</div>
-        <div class="hero-chip" onclick="jumpToSection('sec-alarm')">✍️ 매일 10:00 겨울 블로그 2편</div>
+        <div class="hero-chip" onclick="jumpToSection('sec-alarm')">✈️ 10:30 일본 항공권 특가 감시</div>
+        <div class="hero-chip" onclick="jumpToSection('sec-alarm')">🪙 11:48 설문 패널 순회</div>
       </div>
 
       <div class="hero-illust-wrap">
@@ -562,8 +562,8 @@
         <div class="sum-icon blog">📝</div>
         <div class="sum-body">
           <div class="sum-label">블로그 현황</div>
-          <div class="sum-num">25<span>편</span></div>
-          <div class="sum-meta">발행 완료 17 · 임시저장 8 (HAENI LIFE)</div>
+          <div class="sum-num">27<span>편</span></div>
+          <div class="sum-meta">발행 완료 19 · 임시저장 8 (HAENI LIFE)</div>
         </div>
       </div>
 
@@ -571,8 +571,8 @@
         <div class="sum-icon alarm">⏰</div>
         <div class="sum-body">
           <div class="sum-label">다가오는 알림</div>
-          <div class="sum-num">11<span>건</span></div>
-          <div class="sum-meta">09:00 블로그 소재 · 10:00 겨울 블로그 2편 · 14:00 경품 발표</div>
+          <div class="sum-num">13<span>건</span></div>
+          <div class="sum-meta">10:30 일본 항공권 · 11:48 설문 순회 · 14:00 경품 발표</div>
         </div>
       </div>
 
@@ -581,7 +581,7 @@
         <div class="sum-body">
           <div class="sum-label">체험단·운영 확인 대기</div>
           <div class="sum-num">6<span>건</span></div>
-          <div class="sum-meta">원고함 12편 · 라임/엠브레인 확인 · 클립 2편·당근 승인</div>
+          <div class="sum-meta">원고함 16편 · 운동가짐 공유·클립 · 로만쉐이드·특가</div>
         </div>
       </div>
     </section>
@@ -600,9 +600,9 @@
     </div>
 
     <nav class="filter-bar">
-      <button class="filter-btn active" data-filter="all" onclick="setFilter('all')">전체 42</button>
-      <button class="filter-btn" data-filter="blog" onclick="setFilter('blog')">블로그 25</button>
-      <button class="filter-btn" data-filter="alarm" onclick="setFilter('alarm')">일정·알림 11</button>
+      <button class="filter-btn active" data-filter="all" onclick="setFilter('all')">전체 46</button>
+      <button class="filter-btn" data-filter="blog" onclick="setFilter('blog')">블로그 27</button>
+      <button class="filter-btn" data-filter="alarm" onclick="setFilter('alarm')">일정·알림 13</button>
       <button class="filter-btn" data-filter="life" onclick="setFilter('life')">체험단·운영 6</button>
     </nav>
 
@@ -624,7 +624,7 @@
           <span>블로그</span>
           <span class="section-sub">HAENI LIFE · bella_0315</span>
         </div>
-        <div class="section-badge" id="badge-blog">25편</div>
+        <div class="section-badge" id="badge-blog">27편</div>
       </div>
       <div class="list-card" id="list-blog"></div>
     </section>
@@ -635,7 +635,7 @@
           <span>⏰</span>
           <span>일정·알림</span>
         </div>
-        <div class="section-badge" id="badge-alarm">남은 알림 11건</div>
+        <div class="section-badge" id="badge-alarm">남은 알림 13건</div>
       </div>
       <div class="list-card" id="list-alarm"></div>
     </section>
@@ -651,11 +651,33 @@
       <div class="list-card" id="list-life"></div>
     </section>
 
-    <div class="footer-note">보름이가 해인 님 일정을 기준으로 정리했어요 · 2026.12.15</div>
+    <div class="footer-note">보름이가 해인 님 일정을 기준으로 정리했어요 · 2026.12.16</div>
   </div>
 
   <script>
     const BLOG_ITEMS = [
+      {
+        id: 'b27',
+        title: '겨울 극세사 이불에 유연제 넣었다가 정전기 폭탄? 보풀 없이 말리는 건조기 버튼 2개',
+        cat: '리빙·살림',
+        catColor: 'blue',
+        date: '12/15',
+        status: '발행 완료',
+        statusColor: 'green',
+        url: 'https://blog.naver.com/bella_0315/224516736053',
+        note: '12월 15일 오전 10시 40분 발행 완료 · 겨울 극세사 이불 세탁·건조기 조합.'
+      },
+      {
+        id: 'b26',
+        title: '매달 아기 통장에 정부에서 돈을 더 얹어준다고? 2027 우리아이자립펀드 내 아이 혜택 계산',
+        cat: '이슈·지원금제도',
+        catColor: 'purple',
+        date: '12/14',
+        status: '발행 완료',
+        statusColor: 'green',
+        url: 'https://blog.naver.com/bella_0315/224515223758',
+        note: '12월 14일 오전 9시 41분 발행 완료 · 2027 우리아이자립펀드 조건·혜택 정리.'
+      },
       {
         id: 'b25',
         title: '다이소몰 뷰티 1위 마미케어 바다포도 스킨팩, 5,000원짜리가 왜 160만 개나 팔렸을까?',
@@ -971,6 +993,15 @@
         note: '최근 발행 글들이 네이버 통합검색·블로그 탭에 정상 노출되는지 매일 오전 10시에 점검합니다.'
       },
       {
+        id: 'a14',
+        emoji: '✈️',
+        title: '1월 일본 항공권 특가 감시',
+        badge: '매일',
+        badgeColor: 'purple',
+        when: '10:30 · 오늘 첫 실행 (오사카 53만·후쿠오카 58만↓)',
+        note: '성인 2인 왕복·직항 기준으로 기준선 이하 특가나 3만 원 이상 하락 시 바로 알려드려요.'
+      },
+      {
         id: 'a4',
         emoji: '🍼',
         title: '신생아(0~6개월) 초특가 행사 알림',
@@ -978,6 +1009,15 @@
         badgeColor: 'purple',
         when: '11:30 · 기안내 제외',
         note: '파격 초특가·패밀리세일이 새로 열릴 때만 골라서 알려드려요.'
+      },
+      {
+        id: 'a15',
+        emoji: '🎯',
+        title: 'HAENI LIFE 황금키워드 주간 갱신',
+        badge: '월 08:30',
+        badgeColor: 'gray',
+        when: '매주 월 08:30 · 첫 실행 12/21',
+        note: '총 검색량 500↑·문서수 10만↓ 기준으로 황금키워드 20~30개를 매주 다시 뽑아드려요.'
       },
       {
         id: 'a5',
@@ -992,7 +1032,7 @@
         id: 'a6',
         emoji: '🥕',
         title: '당근 출산·육아용품 전국 탐색 개시',
-        badge: 'D-18',
+        badge: 'D-17',
         badgeColor: 'gray',
         when: '2027년 1월 2일(토) 10:00',
         note: '정품·상태·희망가 기준으로 출산 준비 리스트 탐색을 시작해요.'
@@ -1001,7 +1041,7 @@
         id: 'a13',
         emoji: '🎁',
         title: '2027년 3월 임신축하박스 신청 재개',
-        badge: 'D-77',
+        badge: 'D-76',
         badgeColor: 'gray',
         when: '2027년 3월 2일(화) 10:00',
         note: '요청에 따라 3월로 미뤄 예약했어요. 주민번호 마스킹 임신확인서 안전본을 보관 중입니다.'
@@ -1010,9 +1050,9 @@
         id: 'a12',
         emoji: '🪙',
         title: '설문 패널 5일 순회 및 적립금 점검',
-        badge: '12/16',
-        badgeColor: 'gray',
-        when: '5일 주기 · 첫 점검 12/16 11:48',
+        badge: '오늘 11:48',
+        badgeColor: 'purple',
+        when: '5일 주기 · 오늘 11:48 첫 점검',
         note: '쌀먹 대시보드 12개 패널과 적립금·추천코드 현황을 5일마다 점검해 드려요.'
       },
       {
@@ -1030,8 +1070,8 @@
         title: '12월 무료 경품 당첨 발표 확인',
         badge: '오늘 14시',
         badgeColor: 'purple',
-        when: '오늘 14:00 (12/15~23 순차 발표)',
-        note: '12월 7일(5건)·12월 9일(6건) 응모 완료분 당첨 여부를 오늘 오후 2시부터 발표일에 맞춰 확인해 알려드려요.'
+        when: '오늘 14:00 · 질병관리청 발표 확인',
+        note: '12/15 국무총리실 확인 완료(미당첨). 오늘은 질병관리청 국가건강정보포털 당첨 여부를 확인해 알려드려요.'
       }
     ];
 
@@ -1039,56 +1079,56 @@
       {
         id: 'l7',
         emoji: '🎀',
-        title: 'HAENI LIFE 원고함(12편) 발행 대기',
+        title: 'HAENI LIFE 원고함(16편) & 황금키워드 대기',
         badge: '발행 대기',
         badgeColor: 'amber',
-        when: '12/14 겨울 2편 추가 · 최근 발행 글 블로그 탭 1위',
-        note: '사진 저장·채팅 한 번에 받기·발행 완료 체크·카테고리 필터까지 원고함에 반영돼 있어요. 원하시는 글부터 바로 발행하실 수 있어요.'
+        when: '첫만남이용권 잔액조회·설문 추천인 추가 · 황금키워드 22개',
+        note: '원고함에 16편이 쌓여 있고, 황금키워드 미니앱에서 2위 아기띠 워머·3위 2027 출산지원금 등 원고 제작을 바로 이어갈 수 있어요.'
       },
       {
         id: 'l11',
         emoji: '🎬',
-        title: '운동가짐 클립 2편·당근 소식글 & 기획안 선택',
+        title: '운동가짐 클립 2편·당근 초안 & 김지은 님 공유',
         badge: '승인 대기',
         badgeColor: 'amber',
-        when: '연말 멤버십 클립 6개 도착 · 당근 머신존 초안 · 갈비네 4종',
-        note: '운동가짐 클립 2편 제작과 당근 소식글 승인 여부, 인스타·갈비네 기획안을 골라주시면 바로 진행해요.'
+        when: '클립 스튜디오 김지은 님 초대 확인 · 연말 클립·당근 초안',
+        note: '운동가짐 피클(숲이)이 요청한 김지은(오후FC) 님 클립 스튜디오 초대 여부와 연말 멤버십 클립 2편·당근 소식글 승인 회신을 기다리고 있어요.'
       },
       {
         id: 'l12',
-        emoji: '🛁',
-        title: '욕실 치수 측정 & 판둬둬 수납·아기방 검색어',
-        badge: '키워드 완료',
+        emoji: '🪟',
+        title: '린넨 로만쉐이드 치수 & 판둬둬 수납 검색어',
+        badge: '치수 대기',
         badgeColor: 'amber',
-        when: '거울장·욕실 치수 / 문걸이·벽걸이 바스켓·아기방 인테리어 추가',
-        note: '판둬둬 미니앱에 잠옷 문걸이·벽걸이 바스켓·아기방 인테리어·수유소파 검색어를 반영해 두었어요. 거울장·욕실 치수를 재서 알려주시면 최저가 옵션을 맞춰드려요.'
+        when: '로만쉐이드·거울장·욕실 치수 측정 대기',
+        note: '판둬둬 미니앱에 린넨 로만쉐이드·잠옷 문걸이·벽걸이 바스켓·아기방 인테리어 검색어를 반영해 두었어요. 치수를 알려주시면 옵션을 맞춰드려요.'
       },
       {
         id: 'l6',
         emoji: '🎁',
-        title: '체험단 통합 후보 선택 (신규 공고 교체 가능)',
+        title: '밤부베베·끄레델 특가 & 체험단 후보 선택',
         badge: '답변 대기',
         badgeColor: 'amber',
-        when: '어나더페이스 등 · 마감 지난 공고 교체 예정',
-        note: '지원할 체험단을 골라주시거나 신규 공고 재조사를 말씀해 주시면 바로 진행해요.'
+        when: '밤부베베(~12/21) · 끄레델 창고개방(12/17~21) · 체험단',
+        note: '밤부베베 마지막 메가세일 대리 구매 여부와 지원할 체험단 후보를 골라주시면 바로 진행해요.'
       },
       {
         id: 'l9',
         emoji: '📱',
-        title: 'KT 요금제 선택약정 1년 & 가족 회선 확인',
+        title: 'KT 선택약정 1년 & 동두천 A형간염 병원 선택',
         badge: '확인 대기',
         badgeColor: 'amber',
-        when: '월 48,300원 유지 + 선택약정 25% 시 약 36,225원',
-        note: '마이 케이티에서 선택약정 1년 신청 가능 여부나 가족 2회선 요금을 알려주시면 최종 비교해 드려요.'
+        when: 'KT 선택약정 25%(약 36,225원) · A형간염 5~7만 원대',
+        note: '마이 케이티 선택약정·가족 회선 요금과 동두천/의정부 A형간염 접종 병원 선택을 알려주시면 이어서 챙길게요.'
       },
       {
         id: 'l5',
         emoji: '🪙',
-        title: '설문 패널 8곳 등록 완료 · 라임/엠브레인 확인',
+        title: '설문 패널 8곳 & 달러 해외 설문 대시보드',
         badge: '확인 대기',
         badgeColor: 'amber',
-        when: '5곳 적립금 확인 완료 · 라임(L.POINT)·엠브레인 대기',
-        note: '한국갤럽(200P)·패널퀸(501P)·두잇(1P)·키위(0P)·나우(0캐시) 확인을 마쳤어요. 라임 로그인·엠브레인 적립금과 구글폼 경품(~12/17)도 이어 챙길게요.'
+        when: '패널퀸 502P 등 확인 · 라임/엠브레인 대기 · 해외 설문 $0.00',
+        note: '국내 패널(라임·엠브레인) 추가 확인과 새로 만든 달러·해외 설문 대시보드(추천 6곳) 가입 후 잔액 확인을 이어갈 수 있어요.'
       }
     ];
 
