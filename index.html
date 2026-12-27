@@ -536,16 +536,16 @@
         <div class="brand-badge">보</div>
         <div class="brand-name">보름 비서실</div>
       </div>
-      <div class="date-pill" id="today-pill">12월 27일 일요일</div>
+      <div class="date-pill" id="today-pill">12월 28일 월요일</div>
     </header>
 
     <section class="hero">
       <div class="day-tag">
         <span class="day-dot"></span>
-        <span>SUNDAY · 12 / 27</span>
+        <span>MONDAY · 12 / 28</span>
       </div>
       <h1 class="hero-title">해인 님, 오늘도<br />제가 챙겨둘게요</h1>
-      <p class="hero-sub">원고함 23편, 다가오는 알림 18건, 체험단·운영 6건을 한 장에 모았어요.</p>
+      <p class="hero-sub">원고함 26편, 다가오는 알림 18건, 체험단·운영 6건을 한 장에 모았어요.</p>
 
       <div class="hero-chips">
         <div class="hero-chip" onclick="jumpToSection('sec-alarm')">🚪 내일 09:10 출입문 제어</div>
@@ -562,8 +562,8 @@
         <div class="sum-icon blog">📝</div>
         <div class="sum-body">
           <div class="sum-label">블로그 현황</div>
-          <div class="sum-num">23<span>편</span></div>
-          <div class="sum-meta">원고함 발행 완료 8 · 미발행 15 (사진 215장 · 12/26 개편 완료)</div>
+          <div class="sum-num">26<span>편</span></div>
+          <div class="sum-meta">원고함 26편(사진 250장) · 12/27 신정 글 발행 확인</div>
         </div>
       </div>
 
@@ -572,7 +572,7 @@
         <div class="sum-body">
           <div class="sum-label">다가오는 알림</div>
           <div class="sum-num">18<span>건</span></div>
-          <div class="sum-meta">오늘 10:00 노출·브로제이 · 내일 출입문 제어 · 12/29 벤치마킹</div>
+          <div class="sum-meta">오늘 09:10 출입문 첫 실행 · 10:00 노출·인스타·브로제이</div>
         </div>
       </div>
 
@@ -581,7 +581,7 @@
         <div class="sum-body">
           <div class="sum-label">체험단·운영 확인 대기</div>
           <div class="sum-num">6<span>건</span></div>
-          <div class="sum-meta">원고함 23편 · 주식 16종목 · 사주첩 스토어 확인 · ADDGYM</div>
+          <div class="sum-meta">원고함 26편 · 주식 18종목 · 스텐 미니 선반 · ADDGYM</div>
         </div>
       </div>
     </section>
@@ -600,8 +600,8 @@
     </div>
 
     <nav class="filter-bar">
-      <button class="filter-btn active" data-filter="all" onclick="setFilter('all')">전체 56</button>
-      <button class="filter-btn" data-filter="blog" onclick="setFilter('blog')">블로그 32</button>
+      <button class="filter-btn active" data-filter="all" onclick="setFilter('all')">전체 59</button>
+      <button class="filter-btn" data-filter="blog" onclick="setFilter('blog')">블로그 35</button>
       <button class="filter-btn" data-filter="alarm" onclick="setFilter('alarm')">일정·알림 18</button>
       <button class="filter-btn" data-filter="life" onclick="setFilter('life')">체험단·운영 6</button>
     </nav>
@@ -624,7 +624,7 @@
           <span>블로그</span>
           <span class="section-sub">HAENI LIFE · bella_0315</span>
         </div>
-        <div class="section-badge" id="badge-blog">32편</div>
+        <div class="section-badge" id="badge-blog">35편</div>
       </div>
       <div class="list-card" id="list-blog"></div>
     </section>
@@ -651,11 +651,44 @@
       <div class="list-card" id="list-life"></div>
     </section>
 
-    <div class="footer-note">보름이가 해인 님 일정을 기준으로 정리했어요 · 2026.12.20</div>
+    <div class="footer-note">보름이가 해인 님 일정을 기준으로 정리했어요 · 2026.12.28</div>
   </div>
 
   <script>
     const BLOG_ITEMS = [
+      {
+        id: 'b35',
+        title: '2027년 1월 1일 서울 가볼만한곳, 신정 여는 곳과 휴관·주차 정리',
+        cat: '일상·나들이',
+        catColor: 'blue',
+        date: '12/27',
+        status: '발행 완료',
+        statusColor: 'green',
+        url: 'https://blog.naver.com/bella_0315/224532407433',
+        note: '12월 27일 낮 12:42 발행 완료 · 12/28 오전 10시 검색 색인 여부 확인 예정.'
+      },
+      {
+        id: 'b34',
+        title: '다이소 문풍지·뽁뽁이 외풍 차단, 가격·품번과 붙이는 순서',
+        cat: '리빙·살림',
+        catColor: 'amber',
+        date: '12/23',
+        status: '발행 완료',
+        statusColor: 'green',
+        url: 'https://blog.naver.com/bella_0315/224528160384',
+        note: '12월 23일 오후 5:02 발행 완료 · 검색 색인 재점검 중.'
+      },
+      {
+        id: 'b33',
+        title: '샤넬 루쥬 코코 130 라 파우자 후기, 선물받은 뮤트 핑크 립',
+        cat: '뷰티·선물',
+        catColor: 'green',
+        date: '12/23',
+        status: '발행 완료',
+        statusColor: 'green',
+        url: 'https://blog.naver.com/bella_0315/224527593748',
+        note: '12월 23일 오전 10:21 발행 완료 · 검색 색인 재점검 중.'
+      },
       {
         id: 'b32',
         title: '헉슬리 헤어 미스트 로즈 피커 후기, 선물받아 써본 장미향',
@@ -1026,8 +1059,8 @@
         title: '미국·한국 주식·부동산 뉴스 & 주가 기록',
         badge: '매일',
         badgeColor: 'purple',
-        when: '08:35 · 주식 인사이트 노트 16종목 (애플·브로드컴 편입)',
-        note: '12/27 기준 AAPL·AVGO 신규 편입(총 16종목), 중국 상무부 경고·12/31 장비 허가 만료·양주 덕계역 2회차 반영.'
+        when: '08:35 · 주식 인사이트 노트 18종목 (현대차·VOO 편입)',
+        note: '12/28 기준 현대차·VOO 신규 편입(총 18종목), 트럼프 S.6088 자동 발효 시사·SK하이닉스 HBM4E·양주 덕계역 2회차 특공 반영.'
       },
       {
         id: 'a3',
@@ -1053,8 +1086,8 @@
         title: '개인블로그 검색 노출 점검',
         badge: '10시 점검',
         badgeColor: 'amber',
-        when: '10:00 · 샤넬 130·다이소 문풍지 4일째 재확인',
-        note: '12/26 기준 3일째 미색인 알림 발송([하루 더 보기]/[문의 초안 쓰기] 대기). 오늘 오전 10시에 다시 확인해요.'
+        when: '10:00 · 샤넬 130·다이소 문풍지 5일째 + 12/27 신정 글 확인',
+        note: '12/27 12:42 신정 글이 발행됐어요. 오늘 오전 10시에 기존 2편과 신정 글 검색 노출을 함께 점검해요.'
       },
       {
         id: 'a14',
@@ -1105,26 +1138,26 @@
         id: 'a15',
         emoji: '🎯',
         title: 'HAENI LIFE 황금키워드 주간 갱신',
-        badge: '월 08:30',
-        badgeColor: 'gray',
-        when: '매주 월 08:30 · 12/21 갱신 완료(31개)',
+        badge: '진행 중',
+        badgeColor: 'amber',
+        when: '매주 월 08:30 · 12/28 주간 실측 갱신 진행 중',
         note: '총 검색량 500↑·문서수 10만↓ 기준 25개(대형 포함 31개)를 매주 월요일 다시 뽑아드려요.'
       },
       {
         id: 'a21',
         emoji: '🚪',
         title: '브로제이 출입문 주간 자동 제어',
-        badge: '월 09:10',
-        badgeColor: 'gray',
-        when: '매주 월 09:10 · 12/28 첫 실행',
+        badge: '오늘 09:10',
+        badgeColor: 'amber',
+        when: '매주 월 09:10 · 오늘(12/28) 첫 실행',
         note: '1·3째 주 일요일 휴무 및 신정/설날/추석 당일 OFF, 2027-01-04 평일 시간 복구 승인 완료.'
       },
       {
         id: 'a5',
         emoji: '📊',
         title: '운동가짐 인스타 카드뉴스 주간 리포트',
-        badge: '월 10시',
-        badgeColor: 'gray',
+        badge: '오늘 10시',
+        badgeColor: 'amber',
         when: '매주 월 10:00 · @woondonggagym_jh',
         note: '주간 카드뉴스 반응 변화와 맞춤 기획안(핀터레스트 풀블리드 썸네일)을 정리해 드려요.'
       },
@@ -1144,13 +1177,13 @@
         badge: '오늘 10시~',
         badgeColor: 'purple',
         when: '평일 10~22시 · 주말 10~17시 매시 정각',
-        note: '일일이용권 제외 확정. 12/26 오후 크레딧 소진 중단분(동두천점 13:01 이후·애드짐 오후)을 오늘 10시에 이어 확인해요.'
+        note: '일일이용권 제외 확정. 12/27 17:00까지 정상 마감했고 오늘(12/28) 10시에 이어 점검해요.'
       },
       {
         id: 'a6',
         emoji: '🥕',
         title: '당근 출산·육아용품 전국 탐색 개시',
-        badge: 'D-6',
+        badge: 'D-5',
         badgeColor: 'gray',
         when: '2027년 1월 2일(토) 10:00',
         note: '정품·상태·희망가 기준으로 출산 준비 리스트 탐색을 시작해요.'
@@ -1159,7 +1192,7 @@
         id: 'a13',
         emoji: '🎁',
         title: '2027년 3월 임신축하박스 신청 재개',
-        badge: 'D-65',
+        badge: 'D-64',
         badgeColor: 'gray',
         when: '2027년 3월 2일(화) 10:00',
         note: '요청에 따라 3월로 미뤄 예약했어요. 주민번호 마스킹 임신확인서 안전본을 보관 중입니다.'
@@ -1179,11 +1212,11 @@
       {
         id: 'l7',
         emoji: '🎀',
-        title: 'HAENI LIFE 원고함(23편) & 벤치마킹 22~24번',
+        title: 'HAENI LIFE 원고함(26편) & 신정 글 발행 확인',
         badge: '선택 대기',
         badgeColor: 'amber',
-        when: '원고함 23편(발행완료 8·미발행 15) · 사진 215장',
-        note: '12/26 미발행 12편 일괄 개편 및 신규 3편(폼클렌저·도마·바디필로우) 추가 완료. 미색인 3일째 알림·올리브데이 제목 선택 대기 중.'
+        when: '원고함 26편 · 사진 250장 · 12/27 신정 글 발행',
+        note: '12/27 12:42 신정 글(2027년 1월 1일 서울 가볼만한곳) 발행 확인. 10:00 색인 점검 및 올리브데이 제목 선택 대기 중.'
       },
       {
         id: 'l11',
@@ -1197,20 +1230,20 @@
       {
         id: 'l12',
         emoji: '🪟',
-        title: '판둬둬 헬스·경품 탭(12종) & 환불 대기',
+        title: '판둬둬 b15·b16 & 변기 옆 스텐 선반 선택',
         badge: '확인 대기',
         badgeColor: 'amber',
-        when: '헬스·경품 12종 반영 · QR 로그인 대기 · 환불 2건',
-        note: '판둬둬 미니앱에 헬스·경품 탭 12종 추가 완료(QR 로그인 시 카톡 친구추가 경품 5선 실측 재개). 변기솔 5위안·주방 네트백 ¥0.46 환불 확인이 남아 있어요.'
+        when: '엘리무아 폴딩핏 1단 상세 전달 · 앱 재설치 링크 · 환불 2건',
+        note: '12/27 변기 옆 스텐 선반(고정 4선·접이식 2선, b15·b16 검색어 추가) 및 판둬둬 한국 앱스토어 링크 전달 완료. 변기솔·네트백 환불 확인 대기.'
       },
       {
         id: 'l6',
         emoji: '🎁',
-        title: '우리 부부 사주첩 스토어 확인 · 보름짚 · 세피앙몰',
+        title: '보름짚 기획 · 세피앙몰 · 욕실 스티커 제거',
         badge: '확인 대기',
         badgeColor: 'amber',
-        when: '사주첩 개인정보 안내 완료 · 세피앙몰 ~12/31',
-        note: '사주첩 HTML에 가족 실명·생년월일·예정일이 포함돼 스토어 등록 방식(안 하기/예시 교체/새 사본) 선택을 기다리고 있어요.'
+        when: '사주첩 스토어 미등록 확정 · 세피앙몰 ~12/31',
+        note: '사주첩은 가족 정보 보호를 위해 스토어 미등록으로 확정됐어요. 욕실 투명 스티커는 모서리 가열·오일·치실 제거법 안내 완료.'
       },
       {
         id: 'l9',
