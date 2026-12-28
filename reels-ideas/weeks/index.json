@@ -1,0 +1,16 @@
+{
+  "latest": "2026-12-28",
+  "next_update": "2027-01-01 (금)",
+  "weeks": [
+    {
+      "week_id": "2026-12-28",
+      "issue": "1호",
+      "title": "비유명인 팔로워 대비 고배수 릴스 15선",
+      "count": 15,
+      "main_count": 9,
+      "viral_count": 6,
+      "path": "weeks/2026-12-28/",
+      "data_path": "weeks/2026-12-28.json"
+    }
+  ]
+}
