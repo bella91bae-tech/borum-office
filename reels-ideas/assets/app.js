@@ -104,6 +104,41 @@
     document.body.removeChild(ta);
   }
 
+  function normalizeWeekPart(raw) {
+    const s = String(raw || "").trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+    const d = new Date(s);
+    if (!isNaN(d.getTime())) return d.toISOString().slice(0, 10);
+    return s;
+  }
+
+  function normalizeUpdatedAt(raw) {
+    const s = String(raw || "").trim();
+    if (!s || /^\d{4}-\d{2}-\d{2}/.test(s)) return s;
+    const d = new Date(s);
+    if (!isNaN(d.getTime())) return d.toISOString().slice(0, 16).replace("T", " ");
+    return s;
+  }
+
+  function normalizeStatuses(rawMap) {
+    const out = {};
+    if (!rawMap || typeof rawMap !== "object") return out;
+    Object.keys(rawMap).forEach((k) => {
+      const parts = k.split("__");
+      if (parts.length < 3) return;
+      const weekId = normalizeWeekPart(parts[0]);
+      const centerId = parts[parts.length - 1];
+      const refId = parts.slice(1, parts.length - 1).join("__");
+      const v = rawMap[k] || {};
+      out[sKey(weekId, refId, centerId)] = {
+        done: !!v.done,
+        updatedAt: normalizeUpdatedAt(v.updatedAt),
+        memo: v.memo ? String(v.memo) : ""
+      };
+    });
+    return out;
+  }
+
   async function pullRemoteStatuses(showToast) {
     if (!CFG.syncEndpoint) {
       syncLive = false;
@@ -116,7 +151,7 @@
       if (!res.ok) throw new Error("HTTP " + res.status);
       const data = await res.json();
       if (data && data.ok && data.statuses) {
-        statusMap = Object.assign({}, statusMap, data.statuses);
+        statusMap = normalizeStatuses(data.statuses);
         saveLocal();
         syncLive = true;
         renderSyncBadge();

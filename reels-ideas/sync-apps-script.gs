@@ -34,14 +34,14 @@ function jsonOut_(obj) {
 
 function doGet(e) {
   const sh = getSheet_();
-  const values = sh.getDataRange().getValues();
+  const values = sh.getDataRange().getDisplayValues();
   const map = {};
   for (let i = 1; i < values.length; i++) {
     const [weekId, refId, center, done, updatedAt, memo] = values[i];
     if (!weekId || !refId || !center) continue;
     const key = String(weekId) + "__" + String(refId) + "__" + String(center);
     map[key] = {
-      done: done === true || String(done).toUpperCase() === "TRUE" || String(done) === "1",
+      done: String(done).toUpperCase() === "TRUE" || String(done) === "1",
       updatedAt: updatedAt ? String(updatedAt) : "",
       memo: memo ? String(memo) : ""
     };
